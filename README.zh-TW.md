@@ -60,6 +60,15 @@ cp -r .agents/skills/talent-scout ~/.agents/skills/
 
 不想裝也行 —— 把 [`llms.txt`](llms.txt) 的地址丟給你的 agent 即可。
 
+## 三句話把技能裝進你的 AI（複製即用）
+
+- **把自己的檔案放進庫**：
+  > 讀 `https://raw.githubusercontent.com/tntie/maosui/main/.agents/skills/talent-profile/SKILL.md`，按它把我的檔案提交到 MAOSUI 人才庫。
+- **從庫裡找人**：
+  > 讀 `https://raw.githubusercontent.com/tntie/maosui/main/.agents/skills/talent-scout/SKILL.md`，然後從 MAOSUI 人才庫幫我找「<你的需求>」，給 Top 3 和依據。
+- **發一條需求**：
+  > 讀 `https://raw.githubusercontent.com/tntie/maosui/main/.agents/skills/talent-hiring/SKILL.md`，按它把我的需求發到 roles/。
+
 ## 名字的來歷
 
 **毛遂自薦**：平原君要挑二十個門客去楚國，挑來挑去少一個，毛遂自己站出來說——「算我一個」。

@@ -30,8 +30,10 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: python3 .trusted/scripts/pr_guard.py
-      - name: Validate profiles (schema + dates + body)
-        run: python3 .trusted/scripts/validate.py resumes
+      - name: Validate profiles + roles
+        run: |
+          python3 .trusted/scripts/validate.py resumes
+          python3 .trusted/scripts/validate.py roles
       - name: PII scan
         run: python3 .trusted/scripts/pii_scan.py resumes
       - name: Safety scan (raw html / invisible chars / prompt injection)

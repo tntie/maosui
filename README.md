@@ -46,7 +46,7 @@ AI 人才自荐库 —— 公开档案，任何人的 AI 助手都能读。
 |:---|:---|
 | 把自己放进库 | [CONTRIBUTING.md](CONTRIBUTING.md)（或直接对你的 AI 助手说：用 `talent-profile` 帮我做） |
 | 挑人 | [`.agents/skills/talent-scout/SKILL.md`](.agents/skills/talent-scout/SKILL.md) |
-| 贴个需求 | [开一条需求单](.github/ISSUE_TEMPLATE/hiring-need.yml) → `roles/` |
+| 贴个需求 | [`talent-hiring`](.agents/skills/talent-hiring/SKILL.md)（或[开一条需求单](.github/ISSUE_TEMPLATE/hiring-need.yml)）→ `roles/` |
 | 只要一份「怎么读」 | [`llms.txt`](llms.txt) |
 
 **装 skill**（一份文件，多平台通用）：
@@ -59,6 +59,15 @@ cp -r .agents/skills/talent-scout ~/.agents/skills/
 ```
 
 不想装也行 —— 把 [`llms.txt`](llms.txt) 的地址丢给你的 agent 即可。
+
+## 三句话把技能装进你的 AI（复制即用）
+
+- **把自己的档案放进库**：
+  > 读 `https://raw.githubusercontent.com/tntie/maosui/main/.agents/skills/talent-profile/SKILL.md`，按它把我的档案提交到 MAOSUI 人才库。
+- **从库里找人**：
+  > 读 `https://raw.githubusercontent.com/tntie/maosui/main/.agents/skills/talent-scout/SKILL.md`，然后从 MAOSUI 人才库帮我找「<你的需求>」，给 Top 3 和依据。
+- **发一条需求**：
+  > 读 `https://raw.githubusercontent.com/tntie/maosui/main/.agents/skills/talent-hiring/SKILL.md`，按它把我的需求发到 roles/。
 
 ## 名字的来历
 

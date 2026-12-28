@@ -3,8 +3,8 @@
 老板 / 合作者提的需求放这里（一条一个文件 `roles/<slug>.md`），
 这样候选人（和他们自己的 agent）也能反着找。
 
-提法：[开一条 hiring need issue](https://github.com/tntie/maosui/issues/new?template=hiring-need.yml)，
-维护者会把它转成 `roles/<slug>.md`。
+提法：装 [`talent-hiring`](../.agents/skills/talent-hiring/SKILL.md) 让 AI 写，或[开一条 hiring need issue](https://github.com/tntie/maosui/issues/new?template=hiring-need.yml)（维护者代转）。
+字段规范：`schema/role.schema.json`；校验：`python3 scripts/validate.py roles/<slug>.md`
 
 ```markdown
 ---

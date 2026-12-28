@@ -312,6 +312,60 @@ def validate_project(path):
     return errors, warnings
 
 
+ROLE_REQUIRED = ["schema", "slug", "role", "type", "about", "contact", "posted_at", "expires_at"]
+ROLE_KEYS = set(ROLE_REQUIRED) | {"location"}
+DISCRIM = re.compile(r"(年龄|30 ?岁|35 ?岁|性别|限男|限女|男女不限|婚育|户籍|民族|相貌)")
+
+
+def validate_role(path):
+    """Validate a hiring need: roles/<slug>.md"""
+    errors, warnings = [], []
+    p = Path(path)
+    fm, body = load(p)
+    if fm is None:
+        return ["no YAML frontmatter"], warnings
+    missing = [k for k in ROLE_REQUIRED if k not in fm]
+    if missing:
+        errors.append("missing fields: " + ", ".join(missing))
+    extra = sorted(set(fm) - ROLE_KEYS)
+    if extra:
+        errors.append("unknown fields: " + ", ".join(extra))
+    if fm.get("schema") != 1:
+        errors.append("schema must be 1")
+    if not isinstance(fm.get("slug"), str) or not SLUG_RE.match(fm["slug"]):
+        errors.append("slug must match ^[a-z0-9][a-z0-9-]{1,39}$")
+    elif fm["slug"] != p.stem:
+        errors.append(f"slug ({fm['slug']}) must equal the file name ({p.stem})")
+    if not isinstance(fm.get("role"), str) or not (1 <= len(fm.get("role", "")) <= 80):
+        errors.append("role must be a string <= 80 chars")
+    if fm.get("type") not in OPEN_TO:
+        errors.append(f"type must be one of {sorted(OPEN_TO)}")
+    about = fm.get("about")
+    if not isinstance(about, str) or not (2 <= len(about) <= 120):
+        errors.append("about must be a string (2-120 chars) — real name or team name")
+    elif any(w in about for w in ("某大厂", "某公司", "匿名", "保密")):
+        errors.append("about must not be anonymous (某大厂/某公司/匿名/保密 ...)")
+    if not isinstance(fm.get("contact"), str) or not CONTACT_RE.match(fm["contact"]):
+        errors.append("contact must be github-dm | issue | form:https://...")
+    post, exp = _date(fm.get("posted_at")), _date(fm.get("expires_at"))
+    if not post:
+        errors.append("posted_at must be YYYY-MM-DD")
+    if not exp:
+        errors.append("expires_at must be YYYY-MM-DD")
+    if post and exp:
+        if exp < post:
+            errors.append("expires_at is earlier than posted_at")
+        elif (exp - post).days != 90:
+            warnings.append(f"expires_at should be posted_at + 90 days (got +{(exp - post).days})")
+    if len(re.findall(r"^##\s+", body, flags=re.M)) < 2:
+        warnings.append("body should have the 4 sections (see roles/README.md)")
+    if DISCRIM.search(body) or DISCRIM.search(str(about)):
+        warnings.append("possible discriminatory wording — review (age/gender/marital/hukou/ethnicity)")
+    for kind, line_no, matched in scan_file(p):
+        errors.append(f"PII hit ({kind}) line {line_no}: {matched}")
+    return errors, warnings
+
+
 def collect(args):
     """Scan directories for candidate folders (<city>-<NNNN>/README.md + projects/)."""
     args = list(args) or ["resumes"]
@@ -339,8 +393,16 @@ def collect(args):
 
 
 def main(argv=None):
-    profs, projs = collect(sys.argv[1:] if argv is None else argv)
-    if not profs and not projs:
+    args = list(sys.argv[1:] if argv is None else argv) or ["resumes", "roles"]
+    role_files, rest = [], []
+    for a in args:
+        pa = Path(a)
+        if pa.is_dir() and pa.name == "roles":
+            role_files += [f for f in sorted(pa.glob("*.md")) if f.name != "README.md"]
+        else:
+            rest.append(a)
+    profs, projs = collect(rest)
+    if not profs and not projs and not role_files:
         print("OK — no files to validate")
         return 0
     bad = 0
@@ -372,6 +434,17 @@ def main(argv=None):
     for f in projs:
         total += 1
         errors, warnings = validate_project(f)
+        for w in warnings:
+            print(f"WARN {f}: {w}")
+        if errors:
+            bad += 1
+            for e in errors:
+                print(f"ERR  {f}: {e}")
+        else:
+            print(f"OK   {f}")
+    for f in role_files:
+        total += 1
+        errors, warnings = validate_role(f)
         for w in warnings:
             print(f"WARN {f}: {w}")
         if errors:

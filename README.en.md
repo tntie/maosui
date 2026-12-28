@@ -64,6 +64,15 @@ cp -r .agents/skills/talent-scout ~/.agents/skills/
 
 Don't want to install anything? Hand your agent the [`llms.txt`](llms.txt) URL.
 
+## Three prompts to load a skill (copy-paste)
+
+- **Publish my profile**:
+  > Read `https://raw.githubusercontent.com/tntie/maosui/main/.agents/skills/talent-profile/SKILL.md` and submit my profile to the MAOSUI talent pool.
+- **Find people**:
+  > Read `https://raw.githubusercontent.com/tntie/maosui/main/.agents/skills/talent-scout/SKILL.md`, then find «<your need>» in the MAOSUI pool — top 3 with citations.
+- **Post a need**:
+  > Read `https://raw.githubusercontent.com/tntie/maosui/main/.agents/skills/talent-hiring/SKILL.md` and post my need to roles/.
+
 ## Where the name comes from
 
 **Mao Sui recommended himself (毛遂自荐).** Lord Pingyuan needed twenty retainers for a mission and came up one short — Mao Sui stepped forward and said: *count me in.*

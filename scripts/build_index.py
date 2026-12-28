@@ -27,6 +27,7 @@ PROFILE_FIELDS = [
     "updated_at", "expires_at", "links",
 ]
 PROJECT_FIELDS = ["slug", "title", "kind", "role", "year", "summary", "links"]
+ROLE_FIELDS = ["slug", "role", "type", "location", "about", "posted_at", "expires_at"]
 
 
 def _plain(v):
@@ -93,16 +94,28 @@ def build():
         row["project_count"] = len(proj_slugs)
         profiles.append(row)
 
+    roles = []
+    for rf in sorted((ROOT / "roles").glob("*.md")):
+        if rf.name == "README.md":
+            continue
+        rfm, _ = load(rf)
+        if isinstance(rfm, dict):
+            row = {k: _plain(rfm[k]) for k in ROLE_FIELDS if k in rfm}
+            row["role_url"] = f"{RAW}roles/{rf.name}"
+            roles.append(row)
+
     profiles.sort(key=lambda r: r.get("updated_at", ""), reverse=True)
     return {
         "schema": 1,
         "generated_by": "scripts/build_index.py",
         "generated_at": dt.date.today().isoformat(),
-        "counts": {"profiles": len(profiles), "oss": len(oss), "projects": len(projects), "links": len(links)},
+        "counts": {"profiles": len(profiles), "oss": len(oss), "projects": len(projects),
+                   "links": len(links), "roles": len(roles)},
         "profiles": profiles,
         "oss": oss,
         "projects": projects,
         "links": links,
+        "roles": roles,
     }
 
 
