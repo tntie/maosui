@@ -1,5 +1,8 @@
 # PORTALS — 让各类 agent 平台直接读、直接搜
 
+繁體中文版：[PORTALS.zh-TW.md](PORTALS.zh-TW.md)
+
+
 **只要那个平台能读一个 HTTPS 地址（或上传一个文件），就能用这个库。**
 不需要装 skill，不需要 API key，不需要注册。
 

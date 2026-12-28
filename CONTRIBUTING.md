@@ -1,5 +1,7 @@
 # 怎么把自己放进来
 
+[简体中文](CONTRIBUTING.md) · [繁體中文](CONTRIBUTING.zh-TW.md) · [English](CONTRIBUTING.en.md)
+
 三条路，挑门槛最低的：
 
 | 方式 | 你要准备 | 说明 |

@@ -3,7 +3,7 @@
 **不等伯乐。自己站出来。**
 AI 人才自荐库 —— 公开档案，任何人的 AI 助手都能读。
 
-[English](README.en.md) · [怎么提交](CONTRIBUTING.md) · [平台接入](PORTALS.md) · [信息制度](POLICY.md) · [给 agent 看的](llms.txt)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [怎么提交](CONTRIBUTING.md) · [平台接入](PORTALS.md) · [信息制度](POLICY.md) · [给 agent 看的](llms.txt)
 
 ---
 

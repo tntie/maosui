@@ -5,6 +5,7 @@
 > and an open-source record; employers read `index.json` or use the `talent-scout` skill.
 > No sign-up, no fees, no matchmaking. Profiles expire after 90 days unless confirmed.
 
+Languages: 简体中文 (README.md) · 繁體中文 (README.zh-TW.md) · English (README.en.md)
 Repo: https://github.com/tntie/maosui
 Raw base: https://raw.githubusercontent.com/tntie/maosui/main/
 Mirror (fast from mainland China): https://cdn.jsdelivr.net/gh/tntie/maosui@main/

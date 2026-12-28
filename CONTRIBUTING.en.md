@@ -1,5 +1,7 @@
 # How to put yourself in
 
+[简体中文](CONTRIBUTING.md) · [繁體中文](CONTRIBUTING.zh-TW.md) · [English](CONTRIBUTING.en.md)
+
 Three ways, pick the lowest friction:
 
 | Way | What you need | Notes |

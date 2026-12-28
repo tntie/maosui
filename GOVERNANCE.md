@@ -1,5 +1,8 @@
 # 治理 / GOVERNANCE
 
+繁體中文版：[GOVERNANCE.zh-TW.md](GOVERNANCE.zh-TW.md)
+
+
 ## 谁在管
 
 - **维护者**：`tntie` 账号下的仓库维护者（名单见 `MAINTAINERS` 提交者历史）。

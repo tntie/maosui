@@ -3,7 +3,7 @@
 **Don't wait to be picked. Step forward.**
 An AI talent pool that is just a public GitHub repo — profiles anyone can read, and any AI agent can search.
 
-[中文](README.md) · [How to submit](CONTRIBUTING.en.md) · [Platforms](PORTALS.md) · [Information policy](POLICY.md) · [For agents](llms.txt)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · English · [How to submit](CONTRIBUTING.en.md) · [Platforms](PORTALS.md) · [Information policy](POLICY.md) · [For agents](llms.txt)
 
 ---
 
