@@ -17,31 +17,40 @@ deleted from git history.
 ## Steps
 
 1. **Ask three questions only** (don't interview them):
-   - 你想要什么？（全职 / 外包 / 顾问 / 合伙人；远程？）
+   - 你想要什么？（全职 / 兼职 / 外包 / 顾问 / 合伙人 / 实习；远程？）
    - 你最拿得出手的一件事是什么？（一句话）
-   - 有什么能核的证据？（仓库 / 演示 / 文章 / 数据 · 至少一个 https 链接）
+   - 有什么能核的证据？（仓库 / 作品集 / 演示 / 文章 / 数据 · 至少一个 https 链接）
 2. **Collect handles and projects**:
    ```bash
    gh api user -q .login          # GitHub login -> use as handle (lowercase)
    gh repo list --limit 30 --json =name,description,url,stargazerCount
    ```
    Pick **at most 3** repos that match the story → one project card each.
-3. **Write the files**:
+   Anything you contributed to but don't own (PRs / issues) → the `oss` list.
+3. **Who they are is not only "engineer"** — set these from the user's own words:
+   - `tracks`: engineering / design / creative / fde / research / product / data / ops / growth
+   - `stage`: student / graduate / early / mid / senior (students: `stage: student`,
+     `education: "school, program, year"`, `open_to: [intern, part_time]`, `years: 0`)
+   - non-code work is a project card too: `kind: design | creative | writing | study`
+4. **Write the files**:
    - `resumes/<handle>.md` — frontmatter + the 4 sections (`## What I do / 我在做什么`,
      `## Work / 作品（可核）`, `## Looking for / 我想找什么`, `## Not for me / 我不接什么`).
-   - `resumes/<handle>/projects/<slug>.md` — 问题 / 我做了什么 / 可核证据 / 结果（有数字写数字）.
+   - `resumes/<handle>/projects/<slug>.md` — Problem / What I did / Evidence / Result
+     (frontmatter per `schema/project.schema.json`: slug, title, kind, role, year, summary, links).
+   - `oss:` in the resume frontmatter — one entry per repo:
+     `{repo, role, what, url, proof}` with role = author | maintainer | contributor | docs | triage.
    - `expires_at = updated_at + 90 days`.
-4. **Validate before submitting** (must pass, then submit):
+5. **Validate before submitting** (must pass, then submit):
    ```bash
    python3 scripts/validate.py resumes/<handle>.md
    ```
-5. **Submit** — pick the lowest-friction channel the user has:
+6. **Submit** — pick the lowest-friction channel the user has:
    - **A · Pull request (preferred, needs a token)**: a *fine-grained* token scoped to
      `tntie/maosui` only, with `contents:write` + `pull_requests:write`, exported as `GH_TOKEN`.
      Branch `profile/<handle>`, commit the files, open the PR.
    - **B · Issue form (no git, no token)**: open "Submit a resume" issue with the same fields.
    - Ask before pushing anything. Never push to `main` directly.
-6. **Read CI back** and fix at most 2 rounds: the bot runs the same validator + a PII scan.
+7. **Read CI back** and fix at most 2 rounds: the bot runs the same validator + a PII scan.
 
 ## Hard rules
 
@@ -54,6 +63,7 @@ deleted from git history.
 
 ## 中文速览
 
-问三句 → 用 `gh api user` 取 handle、`gh repo list` 挑 3 个项目 → 写 `resumes/<handle>.md`
+问三句 → 用 `gh api user` 取 handle、`gh repo list` 挑 3 个项目 → 写 `resumes/<handle>.md`（含 `tracks` / `stage` / `oss`）
 与 `projects/*.md` → 跑 `scripts/validate.py` 通过 → 用细粒度 token 开 PR（或 Issue 表单）→ 看 CI 回改。
+学生：`stage: student` + `education` + `open_to: [intern, part_time]` + 校园项目 `kind: study`。
 **不许编、不许写手机号邮箱身份证住址、不许直接推 main、不许要 classic PAT。**

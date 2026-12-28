@@ -21,14 +21,24 @@ Copy [`examples/sample.md`](examples/sample.md) and edit. Key points:
 schema: 1
 handle: your-handle        # lowercase a-z 0-9 -, 3–24 chars; must equal the file name
 headline: one line, <= 80 chars
+tracks: [design, creative]  # engineering | design | creative | fde | research | product | data | ops | growth
+stage: mid                 # student | graduate | early | mid | senior
+education: Some University, Visual Design, 2028   # optional; students fill this
 status: open               # open | collab-only | closed
-open_to: [full_time, contract]   # full_time | contract | advisory | cofounder | intern | collab
+open_to: [full_time, contract]   # full_time | part_time | contract | advisory | cofounder | intern | collab
 location: Shanghai / remote       # city or region only
 remote: true
 years: 7
 skills: [agent, llm-app, backend, evals]   # 3–10, see schema/skills.txt
+oss:                       # open-source record (optional): repo / role / one line / link
+  - repo: owner/name
+    role: contributor      # author | maintainer | contributor | docs | triage
+    what: fixed a streaming timeout bug
+    url: https://github.com/owner/name
+    proof: https://github.com/owner/name/pull/123   # optional, the hardest evidence
 links:                     # at least one https link you can stand behind
   github: https://github.com/you
+  portfolio: https://…     # design / creative: your portfolio
 contact: github-dm         # github-dm | issue | form:https://...
 updated_at: 2026-12-28
 expires_at: 2027-03-28     # = updated_at + 90 days
@@ -42,7 +52,31 @@ Four fixed body sections (either language; `## What I do / 我在做什么` is c
 3. **Looking for / 我想找什么**
 4. **Not for me / 我不接什么**
 
-More projects? add `resumes/<handle>/projects/<slug>.md`: problem / my part / evidence / result.
+More projects? add a **project card** at `resumes/<handle>/projects/<slug>.md`
+(frontmatter per `schema/project.schema.json`):
+
+```markdown
+---
+schema: 1
+slug: my-project          # = file name
+title: Project name
+kind: oss                 # oss | product | research | design | creative | writing | hackathon | study
+role: author              # author | maintainer | contributor | designer | lead | member
+year: 2025
+summary: one line on what you did
+links:
+  repo: https://github.com/you/project
+  demo: https://…
+---
+## Problem / 问题
+## What I did / 我做了什么
+## Evidence / 可核证据
+## Result / 结果
+```
+
+Not only code: a design piece is `kind: design`, an animation `kind: creative`, an article
+`kind: writing`, coursework `kind: study`. Everything is merged by CI into one `index.json`
+(`profiles` / `oss` / `projects` / `links`) — humans read `INDEX.md`.
 
 ## What you must not write (CI rejects it)
 

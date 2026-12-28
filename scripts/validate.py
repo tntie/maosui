@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Validate MAOSUI profile files.
+"""Validate MAOSUI files: profiles (resumes/<handle>.md) and project cards
+(resumes/<handle>/projects/<slug>.md).
 
 Usage: python3 scripts/validate.py [path ...]      (default: resumes/)
 
-Checks: frontmatter schema (schema/resume.schema.json), naming, dates,
-fixed body sections, length, and a PII scan.
-Exit code 1 on any error.
+Checks: frontmatter schema (schema/*.schema.json), naming, dates, fixed body
+sections, length, and a PII scan. Exit code 1 on any error.
 """
 import datetime as dt
 import re
@@ -13,24 +13,38 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from frontmatter import load, targets  # noqa: E402
+from frontmatter import load  # noqa: E402
 from pii_scan import scan_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 HANDLE_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,23}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL_RE = re.compile(r"^https://")
+GH_URL_RE = re.compile(r"^https://github\.com/")
 CONTACT_RE = re.compile(r"^(?:github-dm|issue|form:https://.+)$")
+REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,39}$")
 
 REQUIRED = [
     "schema", "handle", "headline", "status", "open_to", "location", "remote",
     "skills", "links", "contact", "updated_at", "expires_at",
 ]
 STATUS = {"open", "collab-only", "closed"}
-OPEN_TO = {"full_time", "contract", "advisory", "cofounder", "intern", "collab"}
+OPEN_TO = {"full_time", "part_time", "contract", "advisory", "cofounder", "intern", "collab"}
 VERIFIED = {"self", "github", "vouched"}
 LANGUAGES = {"zh", "en", "ja", "ko", "fr", "de", "es", "ru", "other"}
-ALLOWED_KEYS = set(REQUIRED) | {"name", "years", "stack", "languages", "availability", "comp", "verified"}
+TRACKS = {"engineering", "design", "creative", "fde", "research", "product", "data", "ops", "growth", "other"}
+STAGE = {"student", "graduate", "early", "mid", "senior"}
+OSS_ROLE = {"author", "maintainer", "contributor", "docs", "triage"}
+ALLOWED_KEYS = set(REQUIRED) | {
+    "name", "years", "stack", "languages", "availability", "comp", "verified",
+    "tracks", "stage", "education", "oss",
+}
+
+PROJECT_REQUIRED = ["schema", "slug", "title", "kind"]
+PROJECT_ALLOWED = {"schema", "slug", "title", "kind", "role", "year", "summary", "links"}
+KINDS = {"oss", "product", "research", "design", "creative", "writing", "hackathon", "study"}
+PROJECT_ROLE = {"author", "maintainer", "contributor", "designer", "lead", "member"}
 
 # body sections: any of the pair counts as that section
 SECTIONS = {
@@ -59,10 +73,37 @@ def _date(v):
         return None
 
 
+def _validate_oss(oss, errors):
+    if not isinstance(oss, list) or len(oss) > 12:
+        errors.append("oss must be a list of <= 12 entries")
+        return
+    for i, e in enumerate(oss):
+        tag = f"oss[{i}]"
+        if not isinstance(e, dict):
+            errors.append(f"{tag} must be a mapping")
+            continue
+        miss = [k for k in ("repo", "role", "what", "url") if k not in e]
+        if miss:
+            errors.append(f"{tag} missing: " + ", ".join(miss))
+            continue
+        extra = set(e) - {"repo", "role", "what", "url", "proof"}
+        if extra:
+            errors.append(f"{tag} unknown keys: " + ", ".join(sorted(extra)))
+        if not isinstance(e["repo"], str) or not REPO_RE.match(e["repo"]):
+            errors.append(f"{tag}.repo must look like owner/name")
+        if e["role"] not in OSS_ROLE:
+            errors.append(f"{tag}.role must be one of {sorted(OSS_ROLE)}")
+        if not isinstance(e["what"], str) or len(e["what"]) > 160:
+            errors.append(f"{tag}.what must be a string <= 160 chars")
+        if not isinstance(e["url"], str) or not GH_URL_RE.match(e["url"]):
+            errors.append(f"{tag}.url must be https://github.com/...")
+        if "proof" in e and (not isinstance(e["proof"], str) or not GH_URL_RE.match(e["proof"])):
+            errors.append(f"{tag}.proof must be https://github.com/...")
+
+
 def validate(path):
     errors, warnings = [], []
     p = Path(path)
-    text = p.read_text(encoding="utf-8")
     fm, body = load(p)
 
     if fm is None:
@@ -102,6 +143,20 @@ def validate(path):
 
     if "years" in fm and not isinstance(fm["years"], int):
         errors.append("years must be an integer")
+
+    if "tracks" in fm:
+        t = fm["tracks"]
+        if not isinstance(t, list) or not (1 <= len(t) <= 3) or set(t) - TRACKS:
+            errors.append(f"tracks must be a list of 1-3 of {sorted(TRACKS)}")
+
+    if "stage" in fm and fm["stage"] not in STAGE:
+        errors.append(f"stage must be one of {sorted(STAGE)}")
+
+    if "education" in fm and (not isinstance(fm["education"], str) or len(fm["education"]) > 80):
+        errors.append("education must be a string <= 80 chars")
+
+    if "oss" in fm:
+        _validate_oss(fm["oss"], errors)
 
     skills = fm.get("skills")
     if not isinstance(skills, list) or not (3 <= len(skills) <= 10):
@@ -152,9 +207,9 @@ def validate(path):
         if any(any(n in h for n in needles) for h in headings):
             found += 1
         else:
-            warnings.append(f"body section missing: {name} (see examples/sample-resume.md)")
+            warnings.append(f"body section missing: {name} (see examples/sample.md)")
     if found < 2:
-        errors.append("body must use the 4 standard sections (see examples/sample-resume.md)")
+        errors.append("body must use the 4 standard sections (see examples/sample.md)")
     if len(body.strip()) > 4000:
         errors.append(f"body too long: {len(body.strip())} chars (max 4000)")
 
@@ -165,13 +220,70 @@ def validate(path):
     return errors, warnings
 
 
+def validate_project(path):
+    """Validate a project card: resumes/<handle>/projects/<slug>.md"""
+    errors, warnings = [], []
+    p = Path(path)
+    fm, body = load(p)
+    if fm is None:
+        return ["no YAML frontmatter on project card"], warnings
+    missing = [k for k in PROJECT_REQUIRED if k not in fm]
+    if missing:
+        errors.append("missing fields: " + ", ".join(missing))
+    extra = sorted(set(fm) - PROJECT_ALLOWED)
+    if extra:
+        errors.append("unknown fields: " + ", ".join(extra))
+    if fm.get("schema") != 1:
+        errors.append("schema must be 1")
+    if not isinstance(fm.get("slug"), str) or not SLUG_RE.match(fm["slug"]):
+        errors.append("slug must match ^[a-z0-9][a-z0-9-]{1,39}$")
+    elif fm["slug"] != p.stem:
+        errors.append(f"slug ({fm['slug']}) must equal the file name ({p.stem})")
+    if fm.get("kind") not in KINDS:
+        errors.append(f"kind must be one of {sorted(KINDS)}")
+    if "role" in fm and fm["role"] not in PROJECT_ROLE:
+        errors.append(f"role must be one of {sorted(PROJECT_ROLE)}")
+    if "year" in fm and not isinstance(fm["year"], int):
+        errors.append("year must be an integer")
+    if "summary" in fm and (not isinstance(fm["summary"], str) or len(fm["summary"]) > 160):
+        errors.append("summary must be a string <= 160 chars")
+    links = fm.get("links")
+    if links is not None:
+        if not isinstance(links, dict) or not links:
+            errors.append("links must be a non-empty mapping")
+        else:
+            for k, v in links.items():
+                if not isinstance(v, str) or not URL_RE.match(v):
+                    errors.append(f"links.{k} must be an https:// URL")
+    for kind, line_no, matched in scan_file(p):
+        errors.append(f"PII hit ({kind}) line {line_no}: {matched}")
+    return errors, warnings
+
+
+def collect(args):
+    args = list(args) or ["resumes"]
+    profs, projs = [], []
+    for a in args:
+        p = Path(a)
+        if p.is_dir():
+            profs += sorted(p.glob("*.md"))
+            projs += sorted(p.glob("*/projects/*.md")) + sorted(p.glob("projects/*.md"))
+        elif p.exists():
+            (projs if p.parent.name == "projects" else profs).append(p)
+        else:
+            print(f"! path not found: {a}")
+    return profs, projs
+
+
 def main(argv=None):
-    files = targets(sys.argv[1:] if argv is None else argv)
-    if not files:
-        print("OK — no profile files to validate")
+    profs, projs = collect(sys.argv[1:] if argv is None else argv)
+    if not profs and not projs:
+        print("OK — no files to validate")
         return 0
     bad = 0
-    for f in files:
+    total = 0
+    for f in profs:
+        total += 1
         errors, warnings = validate(f)
         for w in warnings:
             print(f"WARN {f}: {w}")
@@ -181,7 +293,18 @@ def main(argv=None):
                 print(f"ERR  {f}: {e}")
         else:
             print(f"OK   {f}")
-    print(f"\n{len(files) - bad}/{len(files)} file(s) valid")
+    for f in projs:
+        total += 1
+        errors, warnings = validate_project(f)
+        for w in warnings:
+            print(f"WARN {f}: {w}")
+        if errors:
+            bad += 1
+            for e in errors:
+                print(f"ERR  {f}: {e}")
+        else:
+            print(f"OK   {f}")
+    print(f"\n{total - bad}/{total} file(s) valid")
     return 1 if bad else 0
 
 

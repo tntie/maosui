@@ -1,0 +1,14 @@
+{
+ "schema": 1,
+ "generated_by": "scripts/build_index.py",
+ "counts": {
+  "profiles": 0,
+  "oss": 0,
+  "projects": 0,
+  "links": 0
+ },
+ "profiles": [],
+ "oss": [],
+ "projects": [],
+ "links": []
+}

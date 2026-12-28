@@ -1,53 +1,71 @@
-# MAOSUI — AI talent, self-nominated
+# MAOSUI — AI talent, self-nominated (毛遂)
 
-> A public talent pool for AI people that lives in a GitHub repo. Candidates submit a public
-> self-profile; employers read `resumes/index.json` and use the `talent-scout` skill.
+> A public talent pool that lives in a GitHub repo. Candidates — engineers, designers,
+> creative people, FDEs, researchers, students — submit a public self-profile, project cards
+> and an open-source record; employers read `index.json` or use the `talent-scout` skill.
 > No sign-up, no fees, no matchmaking. Profiles expire after 90 days unless confirmed.
 
 Repo: https://github.com/tntie/maosui
 Raw base: https://raw.githubusercontent.com/tntie/maosui/main/
 Mirror (fast from mainland China): https://cdn.jsdelivr.net/gh/tntie/maosui@main/
 
-## Read (no auth, three files)
+## Read (no auth)
 
-1. `resumes/index.json` — compact list of all live profiles (one JSON object per candidate).
-   Fields: handle, headline, status, open_to, location, remote, years, skills, languages,
-   availability, updated_at, expires_at, profile_url.
-2. `resumes/<handle>.md` — one profile in full: YAML frontmatter + 4 Markdown sections
-   (`## 我在做什么` / `## 作品（可核）` / `## 我想找什么` / `## 我不接什么`).
-3. `resumes/<handle>/projects/<slug>.md` — project cards: 问题 / 我做了什么 / 可核证据 / 结果.
+1. **`index.json`** — the unified index. Keys:
+   - `counts`: `{profiles, oss, projects, links}`
+   - `profiles[]`: handle, headline, **tracks**, **stage**, education, status, open_to,
+     location, remote, years, skills, languages, availability, updated_at, expires_at, links,
+     oss_count, project_count, profile_url
+   - `oss[]`: open-source participation — `{handle, repo, role, what, url, proof?}`
+   - `projects[]`: project cards — `{handle, slug, title, kind, role, year, summary, links}`
+   - `links[]`: every link in one flat list — `{handle, type, url}`
+2. `resumes/<handle>.md` — one profile in full: YAML frontmatter + 4 sections
+   (`## What I do / 我在做什么`, `## Work / 作品（可核）`, `## Looking for / 我想找什么`,
+   `## Not for me / 我不接什么`).
+3. `resumes/<handle>/projects/<slug>.md` — project card: problem / what I did / evidence / result.
+
+`INDEX.md` is the same list as a human-readable table.
+
+## Who is in here
+
+`tracks`: `engineering` · `design` · `creative` · `fde` · `research` · `product` · `data` ·
+`ops` · `growth` · `other`. `stage`: `student` · `graduate` · `early` · `mid` · `senior`.
+Students are first-class: `stage: student`, `open_to: [intern, part_time]`, coursework =
+`kind: study`.
 
 ## Search and score
 
-Use the skill at `.agents/skills/talent-scout/SKILL.md` (works in Claude Code, Codex, Cursor,
-Gemini CLI, Copilot, OpenCode, Hermes, and any agent that can read this file).
-Fast path without the skill: fetch `resumes/index.json`, filter
-`status in {open, collab-only}` × `open_to` × `languages` × `remote` × `years`,
-then fetch at most 15 full profiles and read them.
-Never invent a profile fact — quote the source line from `resumes/<handle>.md`.
+Use the skill at `.agents/skills/talent-scout/SKILL.md` (Claude Code, Codex, Cursor, Gemini CLI,
+Copilot, OpenCode, Hermes, or any agent that can read this file).
+Fast path without the skill: fetch `index.json`, filter `status in {open, collab-only}` ×
+`open_to` × `tracks` × `stage` × `languages` × `remote` × `years`, then fetch at most 15 full
+profiles. Never invent a profile fact — quote the source line from `resumes/<handle>.md`.
 
 ## Submit (for the candidate's own agent)
 
 - Read `.agents/skills/talent-profile/SKILL.md` and follow it.
-- Machine spec: `schema/resume.schema.json`.
+- Machine specs: `schema/resume.schema.json`, `schema/project.schema.json`.
 - Validate before submitting: `python3 scripts/validate.py resumes/<handle>.md`
-- Two channels: (a) open a PR that adds `resumes/<handle>.md` — use a fine-grained token
-  scoped to this single repo (`contents:write`, `pull_requests:write`);
-  (b) open a "Submit a resume" issue form — no git, no token.
-- A CI bot runs the same validation and a PII scan; a human merges within 48h.
+- Two channels: (a) PR adding `resumes/<handle>.md` — a fine-grained token scoped to this single
+  repo (`contents:write`, `pull_requests:write`); (b) the "Submit a resume" issue form — no git.
+- A CI bot runs the same validation + a PII scan; a human merges within 48h.
 
 ## Hard rules (do not violate)
 
 - No phone numbers, emails, ID numbers, home addresses, bank cards, former-employer secrets.
   `contact` must be one of: `github-dm` | `issue` | `form:<url>`.
-- No income/pay expectation is required. No discrimination wording.
+- No pay expectation is required. No discrimination wording.
 - Contact is the candidate's choice — **never message a candidate automatically**.
 - Everything here is public and permanent in git history: design for "it can never be deleted".
 
 ## 中文速览
 
-**毛遂 MAOSUI** 是一个 AI 人才自荐库：一个 GitHub 仓库就是人才库。
-- 候选人提交 `resumes/<handle>.md`（可公开的自我介绍 + 可核的作品链接），走 PR 或 Issue 表单。
-- 老板 / 合作者读 `resumes/index.json` 粗筛，或装 `.agents/skills/talent-scout` 让 AI 助手打分出候选。
+**毛遂 MAOSUI** 是一个 AI 人才自荐库：一个 GitHub 仓库就是人才库，不只工程师 ——
+设计、创意、FDE、产品、研究、**学生**都能进。
+
+- 候选人：`resumes/<handle>.md`（自述 + `oss` 开源参与）+ 项目卡 `resumes/<handle>/projects/*.md`；
+  `tracks` 选赛道（engineering / design / creative / fde / …），`stage: student` 给学生开，`kind: study` 放校园项目。
+- 一次性索引：读 `index.json`（profiles / oss / projects / links 四段合一），人看 `INDEX.md`。
+- 老板 / 合作者：读 `index.json` 粗筛，或装 `.agents/skills/talent-scout` 让 AI 助手打分出候选。
 - 规矩：只收愿意公开的信息（手机号/邮箱/身份证/住址 CI 直接拦）；不收费、不撮合、不代联系；90 天不确认自动过期但不删档。
-- 字段规范见 `schema/resume.schema.json`；提交前先跑 `python3 scripts/validate.py`。
+- 字段规范 `schema/resume.schema.json` + `schema/project.schema.json`；提交前先跑 `python3 scripts/validate.py`。

@@ -26,6 +26,32 @@ body:
       description: "one line, <= 80 chars"
     validations:
       required: true
+  - type: checkboxes
+    id: tracks
+    attributes:
+      label: tracks  （可多选，1–3 项 / pick 1–3）
+      options:
+        - label: engineering 工程
+        - label: design 设计
+        - label: creative 创意（动画/影像/写作等）
+        - label: fde 交付工程（客户现场落地）
+        - label: research 研究
+        - label: product 产品
+        - label: data 数据
+        - label: ops 运营
+        - label: growth 增长
+  - type: dropdown
+    id: stage
+    attributes:
+      label: stage
+      options: ["student", "graduate", "early", "mid", "senior"]
+    validations:
+      required: true
+  - type: input
+    id: education
+    attributes:
+      label: education（学生填：学校 / 专业 / 届别）
+      placeholder: "某大学 视觉传达 2028 届"
   - type: dropdown
     id: status
     attributes:
@@ -39,6 +65,7 @@ body:
       label: open_to  （可多选，至少一项）
       options:
         - label: full_time 全职
+        - label: part_time 兼职
         - label: contract 外包 / 合同
         - label: advisory 顾问
         - label: cofounder 合伙人
@@ -77,6 +104,12 @@ body:
       placeholder: "github: https://github.com/you\nblog: https://your.site"
     validations:
       required: true
+  - type: textarea
+    id: oss
+    attributes:
+      label: oss — open-source participation 开源参与（可选）
+      description: "one per line: owner/repo | role | what you did | url | proof(optional)"
+      placeholder: "owner/name | contributor | 修了流式输出的超时 bug | https://github.com/owner/name | https://github.com/owner/name/pull/123"
   - type: dropdown
     id: contact
     attributes:

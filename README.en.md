@@ -15,7 +15,13 @@ An AI talent pool that is just a public GitHub repo — profiles anyone can read
 |:---|:---|
 | **A candidate** | Submit a *public* self-profile → `resumes/<handle>.md` (Markdown + verifiable work links) |
 | **An employer / collaborator** | Install the `talent-scout` skill into your AI agent and say *"find me a backend engineer who ships agents"* → it searches, scores, and returns a shortlist with citations |
-| **A developer** | Read [`resumes/index.json`](resumes/index.json) directly, or [`llms.txt`](llms.txt) |
+| **A developer** | Read [`index.json`](index.json) (humans: [`INDEX.md`](INDEX.md)), or [`llms.txt`](llms.txt) |
+
+**Not only engineers.** `tracks` accepts `engineering` / `design` / `creative` / `fde` / `research` / `product` / `data` / `ops` / `growth`;
+`stage: student` is a first-class door for students — a coursework project is `kind: study`.
+Projects get a **project card** (`resumes/<handle>/projects/*.md`); open-source work goes in `oss`
+(repo / role / one line / link). Everything is merged into **one `index.json`**
+(profiles + oss + projects + links).
 
 No sign-up. No resume blasts. No HR queue. No take-rate. No ranking algorithm.
 

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/tntie/maosui/main/schema/project.schema.json",
+  "title": "MAOSUI project card frontmatter (schema v1)",
+  "description": "YAML frontmatter of resumes/<handle>/projects/<slug>.md — one card per project, open-source or not.",
+  "type": "object",
+  "required": ["schema", "slug", "title", "kind"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,39}$" },
+    "title": { "type": "string", "maxLength": 80 },
+    "kind": {
+      "enum": ["oss", "product", "research", "design", "creative", "writing", "hackathon", "study"],
+      "description": "oss = open-source, study = coursework / student project"
+    },
+    "role": { "enum": ["author", "maintainer", "contributor", "designer", "lead", "member"] },
+    "year": { "type": "integer", "minimum": 1990, "maximum": 2100 },
+    "summary": { "type": "string", "maxLength": 160 },
+    "links": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^https://" },
+      "description": "repo / demo / case study / gallery — at least one is expected"
+    }
+  }
+}

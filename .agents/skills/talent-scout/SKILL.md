@@ -16,13 +16,17 @@ Read candidates from the public MAOSUI pool and score them against a need.
 
 1. **Load the index** (always this first; never crawl the repo):
    ```bash
-   curl -sL https://raw.githubusercontent.com/tntie/maosui/main/resumes/index.json
+   curl -sL https://raw.githubusercontent.com/tntie/maosui/main/index.json
    ```
+   It has four arrays: `profiles` (one row per person), `oss` (open-source participation),
+   `projects` (project cards), `links` (every link, flat).
 2. **Hard-filter in code, not by eye**: `status in {open, collab-only}` · `open_to` contains the
-   requested type · `languages` · `remote` · `years` · `skills`.
-   Print the funnel counts (e.g. 132 → 31 → 9) so the user sees what was cut.
-3. **Take at most 15** by skill overlap, then fetch those full profiles:
-   `.../resumes/<handle>.md`, plus `.../resumes/<handle>/projects/*.md` when present.
+   requested type · `tracks` (engineering / design / creative / fde / research / product / data /
+   ops / growth) · `stage` (student / graduate / early / mid / senior) · `languages` · `remote` ·
+   `years` · `skills`. Print the funnel counts (e.g. 132 → 31 → 9) so the user sees what was cut.
+3. **Take at most 15** by skill overlap, then fetch those full profiles
+   (`.../resumes/<handle>.md`) and their project cards (`.../resumes/<handle>/projects/*.md`).
+   For open-source claims, use the `oss` entries (repo / role / what / url / proof) — quote them.
 4. **Score with the fixed rubric below.** Read the *work / project* sections, not the tags.
 5. **Write the report** to `reports/<YYYY-MM-DD>-<slug>.md` (gitignored, stays local) and show
    the top 3–5 to the user.
@@ -65,8 +69,8 @@ Format: `"…quoted line…" — resumes/<handle>.md`
 
 ## 中文版
 
-**输入**：一句需求（岗位 / 技能 / 时区 / 合作方式 / 年限）。
-**做法**：读 `resumes/index.json` 粗筛（打印漏斗计数）→ 最多取 15 人读正文与项目卡 →
+**输入**：一句需求（岗位 / 技能 / 时区 / 合作方式 / 年限；也可以是「找个设计师」「找个 FDE」「找个能实习的学生」）。
+**做法**：读 `index.json` 粗筛（打印漏斗计数；`tracks` / `stage` 都算筛子）→ 最多取 15 人读正文与项目卡 →
 按上面的固定评分表打分 → 写 `reports/<date>-<slug>.md` → 只在对话里给前 3–5 名。
 **硬规矩**：每条结论必须附 `resumes/<handle>.md` 的原文引文；不许联系候选人（只给 `contact` 字段里的方式）；
 不许编；不返回 `closed`；没有就直说没有。

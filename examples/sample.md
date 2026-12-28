@@ -9,10 +9,22 @@ location: 上海 / 可远程
 remote: true
 years: 7
 skills: [agent, llm-app, backend, evals]
+tracks: [engineering, fde]
+stage: mid
 stack: [python, qwen, langgraph, postgres]
 languages: [zh, en]
 availability: 2 周内
 comp: 面议
+oss:
+  - repo: example/agent-evals
+    role: author
+    what: 离线回放 + 人工标注的 agent 评测台，维护 1 年
+    url: https://github.com/example/agent-evals
+    proof: https://github.com/example/agent-evals/pull/42
+  - repo: some/tool
+    role: contributor
+    what: 修了流式输出的超时 bug
+    url: https://github.com/some/tool
 links:
   github: https://github.com/example
   blog: https://example.com/posts

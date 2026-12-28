@@ -21,14 +21,24 @@
 schema: 1
 handle: your-handle        # 小写 a-z 0-9 -，3–24 字；= 文件名
 headline: 一句话定位        # ≤ 80 字
+tracks: [design, creative] # engineering | design | creative | fde | research | product | data | ops | growth
+stage: mid                 # student | graduate | early | mid | senior
+education: 某大学 视觉传达 2028 届   # 可选；学生填这个
 status: open               # open | collab-only | closed
-open_to: [full_time, contract]   # full_time | contract | advisory | cofounder | intern | collab
+open_to: [full_time, contract]   # full_time | part_time | contract | advisory | cofounder | intern | collab
 location: 上海 / 可远程      # 只写城市/区域
 remote: true
 years: 7
 skills: [agent, llm-app, backend, evals]   # 3–10 个，见 schema/skills.txt
+oss:                       # 开源参与（可选）：repo / 角色 / 一句话 / 链接
+  - repo: owner/name
+    role: contributor      # author | maintainer | contributor | docs | triage
+    what: 修了流式输出的超时 bug
+    url: https://github.com/owner/name
+    proof: https://github.com/owner/name/pull/123   # 可选，最硬的证据
 links:                     # ≥1 个能核的 https 链接
   github: https://github.com/you
+  portfolio: https://…     # 设计 / 创意：作品集
 contact: github-dm         # github-dm | issue | form:https://...
 updated_at: 2026-12-28
 expires_at: 2027-03-28     # = updated_at + 90 天
@@ -42,7 +52,32 @@ expires_at: 2027-03-28     # = updated_at + 90 天
 3. **Looking for / 我想找什么**
 4. **Not for me / 我不接什么**
 
-项目多的话，另加 `resumes/<handle>/projects/<slug>.md`：问题 / 我做了什么 / 可核证据 / 结果。
+项目多的话，另加**项目卡** `resumes/<handle>/projects/<slug>.md`（有固定头，`schema/project.schema.json`）：
+
+```markdown
+---
+schema: 1
+slug: my-project          # = 文件名
+title: 项目名
+kind: oss                 # oss | product | research | design | creative | writing | hackathon | study
+role: author              # author | maintainer | contributor | designer | lead | member
+year: 2025
+summary: 一句话说清你干了什么
+links:
+  repo: https://github.com/you/project
+  demo: https://…
+---
+## Problem / 问题
+## What I did / 我做了什么
+## Evidence / 可核证据
+## Result / 结果
+```
+
+不是开发也一样：设计作品 `kind: design`、创意/动画 `kind: creative`、文章 `kind: writing`、
+校园作业或课设 `kind: study`。
+
+所有人写完后，CI 把它们汇进**同一个** `index.json`（`profiles` / `oss` / `projects` / `links` 四段），
+人也看 `INDEX.md`。
 
 ## 不能写的（CI 会直接打回）
 

@@ -1,6 +1,8 @@
 # Suggested skill vocabulary for the `skills:` field.
 # Not a hard gate — validate.py warns when a skill is not listed here.
-# Keep entries lowercase, hyphenated, and concrete (tool/domain, not adjectives).
+# Keep entries lowercase, hyphenated, and concrete (tool / domain, not adjectives).
+#
+# ── engineering ──
 agent
 agent-skills
 llm-app
@@ -12,16 +14,51 @@ infra
 backend
 frontend
 data
-product
-design
-growth
-research
+data-analysis
+sql
+mobile
+devops
+security
+#
+# ── design / creative ──
+ui-design
+ux
+ux-research
+design-system
+prototyping
+figma
+branding
+illustration
+motion
+motion-design
+typography
+video-editing
+photography
+copywriting
+storytelling
+content-strategy
+ai-video
+ai-image
+#
+# ── fde / forward deployed ──
+fde
+solution-arch
+presales
+customer-facing
+deployment
+onboarding
+integration
 prompt-engineering
-multimodal
-video
-speech
-robotics
+#
+# ── product / ops / growth ──
+product
+product-marketing
+growth
+community
+operations
+project-management
 compliance
 finance
-ops
+research
 leadership
+teaching

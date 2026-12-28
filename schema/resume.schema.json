@@ -28,16 +28,31 @@
     },
     "name": { "type": "string", "maxLength": 40, "description": "Real name or pen name; optional" },
     "headline": { "type": "string", "maxLength": 80 },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["engineering", "design", "creative", "fde", "research", "product", "data", "ops", "growth", "other"]
+      },
+      "description": "Which lane you belong to. Not only engineers: design / creative / fde / product ..."
+    },
+    "stage": {
+      "enum": ["student", "graduate", "early", "mid", "senior"],
+      "description": "Career stage. Students: use student + open_to: [intern, part_time]"
+    },
+    "education": { "type": "string", "maxLength": 80, "description": "Optional free text, e.g. 'HKU CS 2027'" },
     "status": { "enum": ["open", "collab-only", "closed"] },
     "open_to": {
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "enum": ["full_time", "contract", "advisory", "cofounder", "intern", "collab"] }
+      "items": { "enum": ["full_time", "part_time", "contract", "advisory", "cofounder", "intern", "collab"] }
     },
     "location": { "type": "string", "maxLength": 60, "description": "City/region only, never a street address" },
     "remote": { "type": "boolean" },
-    "years": { "type": "integer", "minimum": 0, "maximum": 60 },
+    "years": { "type": "integer", "minimum": 0, "maximum": 60, "description": "Years of experience; 0 for students" },
     "skills": {
       "type": "array",
       "minItems": 3,
@@ -52,11 +67,28 @@
     },
     "availability": { "type": "string", "maxLength": 60 },
     "comp": { "type": "string", "maxLength": 60, "description": "Optional. Omit or write 面议 / negotiable" },
+    "oss": {
+      "type": "array",
+      "maxItems": 12,
+      "description": "Open-source participation records. Unified shape: repo / role / what / url (+ proof).",
+      "items": {
+        "type": "object",
+        "required": ["repo", "role", "what", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+          "role": { "enum": ["author", "maintainer", "contributor", "docs", "triage"] },
+          "what": { "type": "string", "maxLength": 160, "description": "One line: what you actually did" },
+          "url": { "type": "string", "pattern": "^https://github\\.com/" },
+          "proof": { "type": "string", "pattern": "^https://github\\.com/" }
+        }
+      }
+    },
     "links": {
       "type": "object",
       "minProperties": 1,
       "additionalProperties": { "type": "string", "pattern": "^https://" },
-      "description": "At least one verifiable link: github / blog / portfolio / paper / demo"
+      "description": "At least one verifiable link: github / portfolio / blog / behance / paper / demo"
     },
     "contact": {
       "oneOf": [
