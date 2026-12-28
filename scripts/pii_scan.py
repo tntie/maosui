@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from frontmatter import split, targets  # noqa: E402
+from frontmatter import split  # noqa: E402
 
 PATTERNS = [
     ("phone", r"(?<![\d+])(?:\+?86[-\s]?)?1[3-9]\d{9}(?!\d)"),
@@ -81,8 +81,22 @@ def scan_file(path):
     return list(scan_text(text, allowlists_from(text)))
 
 
+def _collect(argv):
+    args = list(argv) or ["resumes"]
+    out = []
+    for a in args:
+        p = Path(a)
+        if p.is_dir():
+            out += [f for f in sorted(p.rglob("*.md")) if ".git" not in f.parts]
+        elif p.exists():
+            out.append(p)
+        else:
+            print(f"! path not found: {a}")
+    return out
+
+
 def main(argv=None):
-    files = targets(sys.argv[1:] if argv is None else argv)
+    files = _collect(sys.argv[1:] if argv is None else argv)
     hits = 0
     for f in files:
         for kind, line_no, matched in scan_file(f):

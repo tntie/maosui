@@ -25,7 +25,7 @@ Read candidates from the public MAOSUI pool and score them against a need.
    ops / growth / finance) · `stage` (student / graduate / early / mid / senior) · `languages` · `remote` ·
    `years` · `skills`. Print the funnel counts (e.g. 132 → 31 → 9) so the user sees what was cut.
 3. **Take at most 15** by skill overlap, then fetch those full profiles
-   (`.../resumes/<handle>.md`) and their project cards (`.../resumes/<handle>/projects/*.md`).
+   (`.../resumes/NNNN-<handle>/README.md`) and their project cards (`.../resumes/NNNN-<handle>/projects/*.md`).
    For open-source claims, use the `oss` entries (repo / role / what / url / proof) — quote them.
 4. **Score with the fixed rubric below.** Read the *work / project* sections, not the tags.
 5. **Write the report** to `reports/<YYYY-MM-DD>-<slug>.md` (gitignored, stays local) and show
@@ -41,8 +41,8 @@ Read candidates from the public MAOSUI pool and score them against a need.
 | Domain relevance | 20 | has worked on *this kind of problem*, not just the tech |
 | Reachability | 15 | `status: open`, fresh `updated_at`, realistic `availability` / `remote` |
 
-Any score you explain **must quote one line** from `resumes/<handle>.md`.
-Format: `"…quoted line…" — resumes/<handle>.md`
+Any score you explain **must quote one line** from `resumes/NNNN-<handle>/README.md`.
+Format: `"…quoted line…" — resumes/NNNN-<handle>/README.md`
 
 ## Output format
 
@@ -74,5 +74,5 @@ Format: `"…quoted line…" — resumes/<handle>.md`
 **输入**：一句需求（岗位 / 技能 / 时区 / 合作方式 / 年限；也可以是「找个设计师」「找个 FDE」「找个能实习的学生」）。
 **做法**：读 `index.json` 粗筛（打印漏斗计数；`tracks` / `stage` 都算筛子）→ 最多取 15 人读正文与项目卡 →
 按上面的固定评分表打分 → 写 `reports/<date>-<slug>.md` → 只在对话里给前 3–5 名。
-**硬规矩**：每条结论必须附 `resumes/<handle>.md` 的原文引文；不许联系候选人（只给 `contact` 字段里的方式）；
+**硬规矩**：每条结论必须附 `resumes/NNNN-<handle>/README.md` 的原文引文；不许联系候选人（只给 `contact` 字段里的方式）；
 不许编；不返回 `closed`；没有就直说没有。

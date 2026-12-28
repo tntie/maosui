@@ -61,15 +61,15 @@ contacts:                  # 一个渠道一行；不写 = 默认 GitHub 私信�
 
 ## 5. 发布前的自检（也写在 CONTRIBUTING）
 
-1. `python3 scripts/validate.py resumes/<handle>.md` —— 字段与联系方式格式
-2. `python3 scripts/pii_scan.py resumes/<handle>.md` —— 手机号 / 身份证 / 住址 / 银行卡是否还有
+1. `python3 scripts/validate.py resumes/NNNN-<handle>/README.md` —— 字段与联系方式格式
+2. `python3 scripts/pii_scan.py resumes/NNNN-<handle>/README.md` —— 手机号 / 身份证 / 住址 / 银行卡是否还有
 3. 问自己一句：**「这条三年后被任何人看到，我 OK 吗？」**
 
 ## 6. 维护规则（这个库怎么被"维护"）
 
 | 事项 | 规则 |
 |:---|:---|
-| 更新 | 本人改 `resumes/<handle>.md` 提 PR；改完 `updated_at` 写当天、`expires_at` = +90 天 |
+| 更新 | 本人改 `resumes/NNNN-<handle>/README.md` 提 PR；改完 `updated_at` 写当天、`expires_at` = +90 天 |
 | 过期 | 90 天未确认 → `stale`（不删档，默认不进 `index.json`） |
 | 下架 | `status: closed`（仍可被直链看到） |
 | 撤回 | PR 删文件 或 [revoke issue](https://github.com/tntie/maosui/issues/new?template=revoke.yml)，24h 内处理 |

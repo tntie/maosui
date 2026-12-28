@@ -11,7 +11,7 @@ body:
     id: target
     attributes:
       label: Which profile / role / link
-      placeholder: "resumes/<handle>.md or a URL"
+      placeholder: "resumes/NNNN-<handle>/README.md or a URL"
     validations:
       required: true
   - type: dropdown

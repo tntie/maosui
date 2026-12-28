@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/tntie/maosui/main/schema/resume.schema.json",
   "title": "MAOSUI resume frontmatter (schema v1)",
-  "description": "YAML frontmatter of resumes/<handle>.md. See CONTRIBUTING.md / CONTRIBUTING.en.md.",
+  "description": "YAML frontmatter of resumes/NNNN-<handle>/README.md. See CONTRIBUTING.md / CONTRIBUTING.en.md.",
   "type": "object",
   "required": [
     "schema",

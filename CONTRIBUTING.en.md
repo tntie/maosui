@@ -5,16 +5,37 @@ Three ways, pick the lowest friction:
 | Way | What you need | Notes |
 |:---|:---|:---|
 | **A · Let your agent do it** (recommended) | a GitHub account | Tell your agent: *"use `talent-profile` to submit my profile to maosui"* — it asks three questions, scans your repos, writes the files, validates, opens a PR |
-| **B · Open a PR** | git | add `resumes/<handle>.md` → PR (template below) |
+| **B · Open a PR** | git | add `resumes/NNNN-<handle>/README.md` → PR (template below) |
 | **C · Fill a form** | nothing | [open a Submit a resume issue](https://github.com/tntie/maosui/issues/new?template=submit-resume.yml); a maintainer turns it into a PR |
 
 Review: CI runs the schema check + a PII scan; a human merges within **48 hours**.
 
 ---
 
+## Folder and number: one folder per person
+
+```
+resumes/
+  0001-marvin/README.md       ← your profile card (required, exactly one per person)
+  0001-marvin/projects/*.md   ← project cards (optional, indexed)
+  0001-marvin/…               ← anything else you like (images, notes, …)
+  INDEX.md                    ← generated index (do not edit)
+  _template/                  ← blank template, copy this
+```
+
+- **Folder name = `NNNN-<handle>`**: 4–5 digit number + `-` + your handle (`a-z0-9-`, 3–24 chars).
+  The `handle:` field in the card must equal that handle.
+- **Get a number**: run `python3 scripts/next_id.py` — it prints the next free number.
+  A collision fails CI; a maintainer renumbers your folder (content untouched).
+- **One card**: `resumes/<your-folder>/README.md` is the profile card. `projects/*.md` are project cards
+  (indexed). Everything else is yours (not validated, but still PII-scanned).
+- Don't touch other people's folders; don't split one person into two folders.
+
+---
+
 ## Template
 
-Copy [`examples/sample.md`](examples/sample.md) and edit. Key points:
+Copy [`examples/0001-sample/README.md`](examples/0001-sample/README.md) and edit. Key points:
 
 ```markdown
 ---
@@ -55,7 +76,7 @@ Four fixed body sections (either language; `## What I do / 我在做什么` is c
 3. **Looking for / 我想找什么**
 4. **Not for me / 我不接什么**
 
-More projects? add a **project card** at `resumes/<handle>/projects/<slug>.md`
+More projects? add a **project card** at `resumes/NNNN-<handle>/projects/<slug>.md`
 (frontmatter per `schema/project.schema.json`):
 
 ```markdown
@@ -98,8 +119,8 @@ Nothing there = default to a GitHub DM to your `handle`.
 ## Check before you submit
 
 ```bash
-python3 scripts/validate.py resumes/<handle>.md
-python3 scripts/pii_scan.py resumes/<handle>.md
+python3 scripts/validate.py resumes/NNNN-<handle>/README.md
+python3 scripts/pii_scan.py resumes/NNNN-<handle>/README.md
 ```
 
 Both must be OK.

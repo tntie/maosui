@@ -2,7 +2,7 @@
 name: talent-profile
 description: Create or update the user's MAOSUI (毛遂) public talent profile and submit it to the AI talent pool as a GitHub pull request or issue. Use when the user wants to publish a public self-profile, record their projects and strengths for AI agents to find, or refresh an expiring profile. 当用户要生成 / 更新 / 提交自己的 MAOSUI 公开档案时使用。
 license: MIT
-compatibility: Needs git or gh (or a fine-grained GitHub token) to submit. Writes only resumes/<handle>.md and resumes/<handle>/projects/*.md.
+compatibility: Needs git or gh (or a fine-grained GitHub token) to submit. Writes only resumes/NNNN-<handle>/README.md and resumes/NNNN-<handle>/projects/*.md.
 ---
 
 # talent-profile
@@ -11,7 +11,7 @@ Write the user's **public** profile for the MAOSUI pool. Public by design: assum
 deleted from git history.
 
 - Repo: `https://github.com/tntie/maosui`
-- Template: `examples/sample.md`
+- Template: `examples/0001-sample/README.md`
 - Spec: `schema/resume.schema.json`
 
 ## Steps
@@ -33,16 +33,16 @@ deleted from git history.
      `education: "school, program, year"`, `open_to: [intern, part_time]`, `years: 0`)
    - non-code work is a project card too: `kind: design | creative | writing | study`
 4. **Write the files**:
-   - `resumes/<handle>.md` — frontmatter + the 4 sections (`## What I do / 我在做什么`,
+   - `resumes/NNNN-<handle>/README.md` — frontmatter + the 4 sections (`## What I do / 我在做什么`,
      `## Work / 作品（可核）`, `## Looking for / 我想找什么`, `## Not for me / 我不接什么`).
-   - `resumes/<handle>/projects/<slug>.md` — Problem / What I did / Evidence / Result
+   - `resumes/NNNN-<handle>/projects/<slug>.md` — Problem / What I did / Evidence / Result
      (frontmatter per `schema/project.schema.json`: slug, title, kind, role, year, summary, links).
    - `oss:` in the resume frontmatter — one entry per repo:
      `{repo, role, what, url, proof}` with role = author | maintainer | contributor | docs | triage.
    - `expires_at = updated_at + 90 days`.
 5. **Validate before submitting** (must pass, then submit):
    ```bash
-   python3 scripts/validate.py resumes/<handle>.md
+   python3 scripts/validate.py resumes/NNNN-<handle>/README.md
    ```
 6. **Submit** — pick the lowest-friction channel the user has:
    - **A · Pull request (preferred, needs a token)**: a *fine-grained* token scoped to
@@ -67,7 +67,7 @@ deleted from git history.
 
 ## 中文速览
 
-问三句 → 用 `gh api user` 取 handle、`gh repo list` 挑 3 个项目 → 写 `resumes/<handle>.md`（含 `tracks` / `stage` / `oss`）
+问三句 → 用 `gh api user` 取 handle、`gh repo list` 挑 3 个项目 → 写 `resumes/NNNN-<handle>/README.md`（含 `tracks` / `stage` / `oss`）
 与 `projects/*.md` → 跑 `scripts/validate.py` 通过 → 用细粒度 token 开 PR（或 Issue 表单）→ 看 CI 回改。
 学生：`stage: student` + `education` + `open_to: [intern, part_time]` + 校园项目 `kind: study`。
 **不许编、不许写手机号邮箱身份证住址、不许直接推 main、不许要 classic PAT。**

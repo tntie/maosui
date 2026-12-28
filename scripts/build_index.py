@@ -33,19 +33,37 @@ def _plain(v):
     return v.isoformat() if isinstance(v, dt.date) else v
 
 
+def _profile_cards():
+    """Yield (card_path, folder) for every candidate.
+
+    Layout: resumes/NNNN-<handle>/README.md (+ projects/*.md). Legacy flat files
+    (resumes/<handle>.md) are still picked up.
+    """
+    res = ROOT / "resumes"
+    for d in sorted(x for x in res.iterdir() if x.is_dir() and not x.name.startswith(("_", "."))):
+        card = d / "README.md"
+        if card.exists():
+            yield card, d
+    for f in sorted(res.glob("*.md")):
+        if f.name != "INDEX.md":
+            yield f, res / f.stem
+
+
 def build():
     profiles, oss, projects, links = [], [], [], []
 
-    for p in sorted((ROOT / "resumes").glob("*.md")):
+    for p, folder in _profile_cards():
         fm, _body = load(p)
         if not isinstance(fm, dict):
             continue
         row = {k: _plain(fm[k]) for k in PROFILE_FIELDS if k in fm}
-        row["profile_url"] = f"{RAW}resumes/{p.name}"
+        rel = f"resumes/{folder.name}/{p.name}" if p.name == "README.md" else f"resumes/{p.name}"
+        row["profile_url"] = f"{RAW}{rel}"
+        row["profile_path"] = rel
 
-        handle = fm.get("handle", p.stem)
+        handle = fm.get("handle", folder.name)
         # project cards
-        proj_dir = ROOT / "resumes" / p.stem / "projects"
+        proj_dir = folder / "projects"
         proj_slugs = []
         for pp in sorted(proj_dir.glob("*.md")) if proj_dir.exists() else []:
             pfm, _ = load(pp)
@@ -53,7 +71,7 @@ def build():
                 continue
             proj = {"handle": handle}
             proj.update({k: _plain(pfm[k]) for k in PROJECT_FIELDS if k in pfm})
-            proj["project_url"] = f"{RAW}resumes/{p.stem}/projects/{pp.name}"
+            proj["project_url"] = f"{RAW}resumes/{folder.name}/projects/{pp.name}"
             projects.append(proj)
             proj_slugs.append(pfm.get("slug", pp.stem))
             for k, v in (pfm.get("links") or {}).items():
@@ -97,8 +115,8 @@ def render_markdown(idx):
     for p in idx["profiles"]:
         if p.get("status") == "closed":
             continue
-        rows.append("| [{}](resumes/{}.md) | {} | {} | {} | {} | {} | {} |".format(
-            p.get("handle", ""), p.get("handle", ""), p.get("headline", ""),
+        rows.append("| [{}]({}) | {} | {} | {} | {} | {} | {} |".format(
+            p.get("handle", ""), p.get("profile_path", f"resumes/{p.get('handle','')}.md"), p.get("headline", ""),
             ", ".join(p.get("tracks", []) or []), p.get("stage", "") or "—",
             ", ".join(p.get("skills", [])[:6] or []), p.get("oss_count", 0),
             p.get("updated_at", "")))
@@ -121,7 +139,7 @@ def render_snapshot(idx):
         "> 把这份文件上传到平台的「知识库」，平台里的智能体就能搜到这些人。",
         "",
     ]
-    for p in sorted((ROOT / "resumes").glob("*.md")):
+    for p, _folder in _profile_cards():
         fm, body = load(p)
         if not isinstance(fm, dict) or fm.get("status") == "closed":
             continue
@@ -157,8 +175,9 @@ def main(argv):
         return 0
     (ROOT / "index.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (ROOT / "INDEX.md").write_text(render_markdown(idx), encoding="utf-8")
+    (ROOT / "resumes" / "INDEX.md").write_text(render_markdown(idx), encoding="utf-8")
     (ROOT / "maosui.md").write_text(render_snapshot(idx), encoding="utf-8")
-    print("wrote index.json + INDEX.md + maosui.md:", idx["counts"])
+    print("wrote index.json + INDEX.md + resumes/INDEX.md + maosui.md:", idx["counts"])
     return 0
 
 
