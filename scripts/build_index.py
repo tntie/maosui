@@ -115,9 +115,12 @@ def render_markdown(idx):
     for p in idx["profiles"]:
         if p.get("status") == "closed":
             continue
+        stg = p.get("stage", "") or "—"
+        if stg == "student":
+            stg = "🎓 student"
         rows.append("| [{}]({}) | {} | {} | {} | {} | {} | {} |".format(
             p.get("handle", ""), p.get("profile_path", f"resumes/{p.get('handle','')}.md"), p.get("headline", ""),
-            ", ".join(p.get("tracks", []) or []), p.get("stage", "") or "—",
+            ", ".join(p.get("tracks", []) or []), stg,
             ", ".join(p.get("skills", [])[:6] or []), p.get("oss_count", 0),
             p.get("updated_at", "")))
     rows += ["", "> 本文件由 `scripts/build_index.py` 生成，请勿手改。",
