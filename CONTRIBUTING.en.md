@@ -39,11 +39,10 @@ oss:                       # open-source record (optional): repo / role / one li
 links:                     # at least one https link you can stand behind
   github: https://github.com/you
   portfolio: https://…     # design / creative: your portfolio
-contacts:                  # optional, 0–12 entries: public web contacts only (see POLICY.md)
-  - type: email
-    value: you@example.com
-  - type: xiaohongshu
-    value: "@your_id"
+contacts:                  # optional: public web contacts only, one line per channel (see POLICY.md)
+  email: you@example.com
+  xiaohongshu: "@your_id"
+  wechat: [your_wechat_id]  # several accounts on one channel -> a list
 updated_at: 2026-12-28
 expires_at: 2027-03-28     # = updated_at + 90 days
 ---

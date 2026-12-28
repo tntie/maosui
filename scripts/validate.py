@@ -69,26 +69,32 @@ if _c.exists():
 
 
 def _validate_contacts(contacts, errors):
-    if not isinstance(contacts, list) or len(contacts) > 12:
-        errors.append("contacts must be a list of <= 12 entries")
+    if not isinstance(contacts, dict):
+        errors.append("contacts must be a mapping: type -> value (or a list of values)")
         return
-    for i, c in enumerate(contacts):
-        tag = f"contacts[{i}]"
-        if not isinstance(c, dict) or set(c) != {"type", "value"}:
-            errors.append(f"{tag} must be a mapping with exactly type + value")
-            continue
-        t, v = c.get("type"), c.get("value")
+    total = 0
+    for t, v in contacts.items():
         if CONTACT_TYPES and t not in CONTACT_TYPES:
-            errors.append(f"{tag}.type must be one of {CONTACT_TYPES}")
-        if not isinstance(v, str) or not (1 <= len(v) <= 200):
-            errors.append(f"{tag}.value must be a string (1-200 chars)")
+            errors.append(f"contacts.{t} is not an allowed type (see schema/contacts.txt)")
             continue
-        if t == "email" and not EMAIL_RE.match(v):
-            errors.append(f"{tag}.value does not look like an email")
-        if t == "whatsapp" and not re.match(r"^https://(wa\.me|api\.whatsapp\.com|wa\.link)/", v):
-            errors.append(f"{tag}.value must be a https://wa.me/... link")
-        if t == "form" and not URL_RE.match(v):
-            errors.append(f"{tag}.value must be an https:// URL")
+        vals = v if isinstance(v, list) else [v]
+        if isinstance(v, list):
+            if not v or not all(isinstance(x, str) and 1 <= len(x) <= 200 for x in v):
+                errors.append(f"contacts.{t} must be a string or a list of strings")
+                continue
+        elif not isinstance(v, str) or not (1 <= len(v) <= 200):
+            errors.append(f"contacts.{t} must be a string (1-200 chars)")
+            continue
+        total += len(vals)
+        for val in vals:
+            if t == "email" and not EMAIL_RE.match(val):
+                errors.append(f"contacts.{t}: {val!r} does not look like an email")
+            if t == "whatsapp" and not re.match(r"^https://(wa\.me|api\.whatsapp\.com|wa\.link)/", val):
+                errors.append(f"contacts.{t} must be a https://wa.me/... link")
+            if t == "form" and not URL_RE.match(val):
+                errors.append(f"contacts.{t} must be an https:// URL")
+    if total > 12:
+        errors.append(f"contacts has {total} values (max 12)")
 
 
 def _date(v):

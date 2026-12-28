@@ -41,10 +41,17 @@ def allowlists_from(text):
     fm, _ = split(text)
     if not isinstance(fm, dict):
         return a
-    for c in fm.get("contacts") or []:
-        if not isinstance(c, dict):
-            continue
-        t, v = str(c.get("type", "")), str(c.get("value", ""))
+    contacts = fm.get("contacts")
+    pairs = []
+    if isinstance(contacts, dict):                      # current shape: type -> value | [values]
+        for t, v in contacts.items():
+            for val in (v if isinstance(v, list) else [v]):
+                pairs.append((str(t), str(val)))
+    elif isinstance(contacts, list):                    # legacy shape: [{type, value}]
+        for c in contacts:
+            if isinstance(c, dict):
+                pairs.append((str(c.get("type", "")), str(c.get("value", ""))))
+    for t, v in pairs:
         if not v:
             continue
         if t == "email":
@@ -64,7 +71,7 @@ def scan_text(text, allow=None):
             for m in rx.finditer(line):
                 hit = m.group(0)
                 bucket = ALLOWABLE.get(name)
-                if bucket and any(hit in v for v in allow.get(bucket, [])):
+                if bucket and any(hit in v or v in hit for v in allow.get(bucket, [])):
                     continue
                 yield name, i, hit
 

@@ -19,12 +19,9 @@ links:
   portfolio: https://example.com/portfolio
   behance: https://www.behance.net/example
 contacts:
-  - type: email
-    value: student@example.com
-  - type: xiaohongshu
-    value: "@sample_student"
-  - type: wechat_mp
-    value: 示例学生的公众号
+  email: student@example.com
+  xiaohongshu: "@sample_student"
+  wechat_mp: 示例学生的公众号
 verified: self
 updated_at: 2026-12-28
 expires_at: 2027-03-28

@@ -141,9 +141,11 @@ def render_snapshot(idx):
         for o in fm.get("oss") or []:
             if isinstance(o, dict):
                 out.append(f"- oss: {o.get('repo')} ({o.get('role')}) — {o.get('what')} — {o.get('url')}")
-        for c in fm.get("contacts") or []:
-            if isinstance(c, dict):
-                out.append(f"- contact {c.get('type')}: {c.get('value')}")
+        cts = fm.get("contacts") or {}
+        if isinstance(cts, dict):
+            for t, v in cts.items():
+                for val in (v if isinstance(v, list) else [v]):
+                    out.append(f"- contact {t}: {val}")
         out.append("")
     return "\n".join(out)
 

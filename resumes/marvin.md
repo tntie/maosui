@@ -19,30 +19,14 @@ links:
   aoshu: https://web.terranexus.tech/aoshu/
   docs: https://ta.terranexus.tech/
 contacts:
-  - type: email
-    value: marvin.sjtu@gmail.com
-  - type: wechat
-    value: smartpisces
-  - type: xiaohongshu
-    value: FinAI先锋
-  - type: xiaohongshu
-    value: AGI相对论
-  - type: xiaohongshu
-    value: 出海财商罗盘
-  - type: wechat_mp
-    value: FinAI先锋
-  - type: wechat_mp
-    value: AGI相对论
-  - type: wechat_mp
-    value: 出海财商罗盘
-  - type: x
-    value: MarvinBeyond
-  - type: facebook
-    value: min.zhang.967
-  - type: whatsapp
-    value: https://wa.me/85267000994
-  - type: linkedin
-    value: Marvin Chueng
+  email: marvin.sjtu@gmail.com
+  wechat: smartpisces
+  xiaohongshu: [FinAI先锋, AGI相对论, 出海财商罗盘]
+  wechat_mp: [FinAI先锋, AGI相对论, 出海财商罗盘]
+  x: MarvinBeyond
+  facebook: min.zhang.967
+  whatsapp: https://wa.me/85267000994
+  linkedin: Marvin Chueng
 verified: self
 updated_at: 2026-12-28
 expires_at: 2027-03-28

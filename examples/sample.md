@@ -29,10 +29,8 @@ links:
   github: https://github.com/example
   blog: https://example.com/posts
 contacts:
-  - type: email
-    value: sample@example.com
-  - type: github
-    value: https://github.com/example
+  email: sample@example.com
+  github: https://github.com/example
 verified: self
 updated_at: 2026-12-28
 expires_at: 2027-03-28

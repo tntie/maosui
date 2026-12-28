@@ -48,13 +48,12 @@
 ## 4. 怎么写（`contacts:` 字段）
 
 ```yaml
-contacts:                  # 0–12 条；不写 = 默认 GitHub 私信（github-dm）
-  - type: email
-    value: you@example.com
-  - type: xiaohongshu
-    value: "@your_xhs"
-  - type: wechat_mp
-    value: 某某实验室
+contacts:                  # 一个渠道一行；不写 = 默认 GitHub 私信（github-dm）
+  email: you@example.com
+  xiaohongshu: "@your_xhs"
+  wechat_mp: 某某实验室
+  xiaohongshu_2: ...       # ← 同一渠道多个账号：写列表，不要造新 type
+  e.g. xiaohongshu: ["@acc1", "@acc2"]
 ```
 
 - 正文里**不要**再写联系方式 —— 一律进 `contacts:`，让 CI 认得出、平台读得到、撤回时一处清干净。
