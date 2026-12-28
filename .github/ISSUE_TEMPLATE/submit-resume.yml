@@ -40,6 +40,7 @@ body:
         - label: data 数据
         - label: ops 运营
         - label: growth 增长
+        - label: finance 金融
   - type: dropdown
     id: stage
     attributes:

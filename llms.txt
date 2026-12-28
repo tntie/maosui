@@ -29,7 +29,7 @@ Mirror (fast from mainland China): https://cdn.jsdelivr.net/gh/tntie/maosui@main
 ## Who is in here
 
 `tracks`: `engineering` · `design` · `creative` · `fde` · `research` · `product` · `data` ·
-`ops` · `growth` · `other`. `stage`: `student` · `graduate` · `early` · `mid` · `senior`.
+`ops` · `growth` · `finance` · `other`. `stage`: `student` · `graduate` · `early` · `mid` · `senior`.
 Students are first-class: `stage: student`, `open_to: [intern, part_time]`, coursework =
 `kind: study`.
 

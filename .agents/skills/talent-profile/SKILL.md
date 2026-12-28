@@ -28,7 +28,7 @@ deleted from git history.
    Pick **at most 3** repos that match the story → one project card each.
    Anything you contributed to but don't own (PRs / issues) → the `oss` list.
 3. **Who they are is not only "engineer"** — set these from the user's own words:
-   - `tracks`: engineering / design / creative / fde / research / product / data / ops / growth
+   - `tracks`: engineering / design / creative / fde / research / product / data / ops / growth / finance
    - `stage`: student / graduate / early / mid / senior (students: `stage: student`,
      `education: "school, program, year"`, `open_to: [intern, part_time]`, `years: 0`)
    - non-code work is a project card too: `kind: design | creative | writing | study`

@@ -21,7 +21,7 @@ Copy [`examples/sample.md`](examples/sample.md) and edit. Key points:
 schema: 1
 handle: your-handle        # lowercase a-z 0-9 -, 3–24 chars; must equal the file name
 headline: one line, <= 80 chars
-tracks: [design, creative]  # engineering | design | creative | fde | research | product | data | ops | growth
+tracks: [design, creative]  # engineering | design | creative | fde | research | product | data | ops | growth | finance
 stage: mid                 # student | graduate | early | mid | senior
 education: Some University, Visual Design, 2028   # optional; students fill this
 status: open               # open | collab-only | closed

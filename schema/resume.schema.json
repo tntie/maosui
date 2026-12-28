@@ -52,7 +52,8 @@
           "data",
           "ops",
           "growth",
-          "other"
+          "other",
+          "finance"
         ]
       },
       "description": "Which lane you belong to. Not only engineers: design / creative / fde / product ..."

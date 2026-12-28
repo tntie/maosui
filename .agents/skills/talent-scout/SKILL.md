@@ -22,7 +22,7 @@ Read candidates from the public MAOSUI pool and score them against a need.
    `projects` (project cards), `links` (every link, flat).
 2. **Hard-filter in code, not by eye**: `status in {open, collab-only}` · `open_to` contains the
    requested type · `tracks` (engineering / design / creative / fde / research / product / data /
-   ops / growth) · `stage` (student / graduate / early / mid / senior) · `languages` · `remote` ·
+   ops / growth / finance) · `stage` (student / graduate / early / mid / senior) · `languages` · `remote` ·
    `years` · `skills`. Print the funnel counts (e.g. 132 → 31 → 9) so the user sees what was cut.
 3. **Take at most 15** by skill overlap, then fetch those full profiles
    (`.../resumes/<handle>.md`) and their project cards (`.../resumes/<handle>/projects/*.md`).

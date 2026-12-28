@@ -21,7 +21,7 @@
 schema: 1
 handle: your-handle        # 小写 a-z 0-9 -，3–24 字；= 文件名
 headline: 一句话定位        # ≤ 80 字
-tracks: [design, creative] # engineering | design | creative | fde | research | product | data | ops | growth
+tracks: [design, creative] # engineering | design | creative | fde | research | product | data | ops | growth | finance
 stage: mid                 # student | graduate | early | mid | senior
 education: 某大学 视觉传达 2028 届   # 可选；学生填这个
 status: open               # open | collab-only | closed
