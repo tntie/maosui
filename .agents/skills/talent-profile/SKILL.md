@@ -32,11 +32,14 @@ deleted from git history.
    - `stage`: student / graduate / early / mid / senior (students: `stage: student`,
      `education: "school, program, year"`, `open_to: [intern, part_time]`, `years: 0`)
    - non-code work is a project card too: `kind: design | creative | writing | study`
-4. **Write the files**:
+4. **Write the files** — folder `resumes/<city>-<NNNN>/`:
+   - `cities: [shanghai]`（常驻城市小写拼音，第一项 = 目录前缀）；编号用
+     `python3 scripts/next_id.py shanghai` → 例如 `shanghai-0002`（一城一号，别自己猜）。
    - `resumes/<city>-<NNNN>/README.md` — frontmatter + the 4 sections (`## What I do / 我在做什么`,
      `## Work / 作品（可核）`, `## Looking for / 我想找什么`, `## Not for me / 我不接什么`).
    - `resumes/<city>-<NNNN>/projects/<slug>.md` — Problem / What I did / Evidence / Result
      (frontmatter per `schema/project.schema.json`: slug, title, kind, role, year, summary, links).
+     （多一张卡都可以；别的文件随你放，不校验但会过 PII/safety 扫描）
    - `oss:` in the resume frontmatter — one entry per repo:
      `{repo, role, what, url, proof}` with role = author | maintainer | contributor | docs | triage.
    - `expires_at = updated_at + 90 days`.
