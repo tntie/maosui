@@ -24,7 +24,7 @@ RAW = "https://raw.githubusercontent.com/tntie/maosui/main/"
 PROFILE_FIELDS = [
     "handle", "name", "headline", "tracks", "stage", "education", "status", "open_to",
     "location", "cities", "remote", "years", "skills", "languages", "availability", "verified",
-    "updated_at", "expires_at", "links", "contacts",
+    "updated_at", "expires_at", "links",
 ]
 PROJECT_FIELDS = ["slug", "title", "kind", "role", "year", "summary", "links"]
 
@@ -159,11 +159,7 @@ def render_snapshot(idx):
         for o in fm.get("oss") or []:
             if isinstance(o, dict):
                 out.append(f"- oss: {o.get('repo')} ({o.get('role')}) — {o.get('what')} — {o.get('url')}")
-        cts = fm.get("contacts") or {}
-        if isinstance(cts, dict):
-            for t, v in cts.items():
-                for val in (v if isinstance(v, list) else [v]):
-                    out.append(f"- contact {t}: {val}")
+        # contacts stay in the profile file only — not in the batch snapshot
         out.append("")
     return "\n".join(out)
 

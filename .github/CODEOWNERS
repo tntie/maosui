@@ -1,0 +1,6 @@
+# 这些路径只能由维护者改（外部 PR 碰它们：pr_guard.py 会拒，也请 review 时留意）
+/scripts/          @tntie
+/schema/           @tntie
+/.github/          @tntie
+/THREAT-MODEL.md   @tntie
+/SECURITY.md       @tntie

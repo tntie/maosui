@@ -6,27 +6,42 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Checkout trusted scripts from the base commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
+          path: .trusted
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pyyaml
+      - name: PR scope guard (one folder per PR; no maintainer-only paths)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: python3 .trusted/scripts/pr_guard.py
       - name: Validate profiles (schema + dates + body)
-        run: python3 scripts/validate.py
+        run: python3 .trusted/scripts/validate.py resumes
       - name: PII scan
-        run: python3 scripts/pii_scan.py resumes
-      - name: Index dry-run
-        run: python3 scripts/build_index.py --dry-run
+        run: python3 .trusted/scripts/pii_scan.py resumes
+      - name: Safety scan (raw html / invisible chars / prompt injection)
+        run: python3 .trusted/scripts/safety_scan.py resumes
 
   rebuild-index:
     needs: validate
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +53,7 @@ jobs:
         run: python3 scripts/build_index.py
       - name: Commit index if changed
         run: |
-          git add index.json INDEX.md maosui.md
+          git add index.json INDEX.md resumes/INDEX.md maosui.md
           if git diff --cached --quiet; then
             echo "index unchanged"; exit 0
           fi
