@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/tntie/maosui/main/schema/project.schema.json",
   "title": "MAOSUI project card frontmatter (schema v1)",
-  "description": "YAML frontmatter of resumes/NNNN-<handle>/projects/<slug>.md — one card per project, open-source or not.",
+  "description": "YAML frontmatter of resumes/<city>-<NNNN>/projects/<slug>.md — one card per project, open-source or not.",
   "type": "object",
   "required": ["schema", "slug", "title", "kind"],
   "additionalProperties": false,

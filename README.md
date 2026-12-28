@@ -13,13 +13,13 @@ AI 人才自荐库 —— 公开档案，任何人的 AI 助手都能读。
 
 | 你是谁 | 你做什么 |
 |:---|:---|
-| **候选人** | 提交一份**可公开**的自我介绍 → `resumes/NNNN-<handle>/README.md`（Markdown + 可核的作品链接） |
+| **候选人** | 提交一份**可公开**的自我介绍 → `resumes/<city>-<NNNN>/README.md`（Markdown + 可核的作品链接） |
 | **老板 / 合作者** | 给你的 AI 助手装上 `talent-scout`，说一句「我想找一个会做 agent 的后端」→ 它检索、打分、给出候选名单和依据 |
 | **写代码的人** | 直接读 [`index.json`](index.json)（人看 [`INDEX.md`](INDEX.md)），或看 [`llms.txt`](llms.txt) |
 
 **不只有工程师。** `tracks` 可以填 `engineering` / `design` / `creative` / `fde` / `research` / `product` / `data` / `ops` / `growth` / `finance`；
 `stage: student` 是给学生开的门 —— 校园项目写 `kind: study` 一样算作品。
-项目经历写**项目卡**（`resumes/NNNN-<handle>/projects/*.md`），开源参与写 `oss`（repo / 角色 / 一句话 / 链接），
+项目经历写**项目卡**（`resumes/<city>-<NNNN>/projects/*.md`），开源参与写 `oss`（repo / 角色 / 一句话 / 链接），
 **全部汇进同一个 `index.json`**（profiles + oss + projects + links）。
 
 不需要：注册、投简历、等 HR、被抽成、被算法排序。

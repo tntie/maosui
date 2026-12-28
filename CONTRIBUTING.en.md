@@ -5,7 +5,7 @@ Three ways, pick the lowest friction:
 | Way | What you need | Notes |
 |:---|:---|:---|
 | **A · Let your agent do it** (recommended) | a GitHub account | Tell your agent: *"use `talent-profile` to submit my profile to maosui"* — it asks three questions, scans your repos, writes the files, validates, opens a PR |
-| **B · Open a PR** | git | add `resumes/NNNN-<handle>/README.md` → PR (template below) |
+| **B · Open a PR** | git | add `resumes/<city>-<NNNN>/README.md` → PR (template below) |
 | **C · Fill a form** | nothing | [open a Submit a resume issue](https://github.com/tntie/maosui/issues/new?template=submit-resume.yml); a maintainer turns it into a PR |
 
 Review: CI runs the schema check + a PII scan; a human merges within **48 hours**.
@@ -16,16 +16,17 @@ Review: CI runs the schema check + a PII scan; a human merges within **48 hours*
 
 ```
 resumes/
-  0001-marvin/README.md       ← your profile card (required, exactly one per person)
-  0001-marvin/projects/*.md   ← project cards (optional, indexed)
-  0001-marvin/…               ← anything else you like (images, notes, …)
+  shanghai-0001/README.md       ← your profile card (required, exactly one per person)
+  shanghai-0001/projects/*.md   ← project cards (optional, indexed)
+  shanghai-0001/…               ← anything else you like (images, notes, …)
   INDEX.md                    ← generated index (do not edit)
   _template/                  ← blank template, copy this
 ```
 
-- **Folder name = `NNNN-<handle>`**: 4–5 digit number + `-` + your handle (`a-z0-9-`, 3–24 chars).
-  The `handle:` field in the card must equal that handle.
-- **Get a number**: run `python3 scripts/next_id.py` — it prints the next free number.
+- **Folder name = `<city>-<NNNN>`**: lowercase pinyin of your permanent city (`shanghai` / `hongkong` / `beijing`…) + `-` + 4–5 digit number.
+  In the card write `cities: [shanghai, hongkong]` (the first one is the folder prefix); `handle` stays globally unique.
+  Numbers are per city — 9999 per city is plenty.
+- **Get a number**: `python3 scripts/next_id.py shanghai` prints the next free folder name (e.g. `shanghai-0002`).
   A collision fails CI; a maintainer renumbers your folder (content untouched).
 - **One card**: `resumes/<your-folder>/README.md` is the profile card. `projects/*.md` are project cards
   (indexed). Everything else is yours (not validated, but still PII-scanned).
@@ -35,7 +36,7 @@ resumes/
 
 ## Template
 
-Copy [`examples/0001-sample/README.md`](examples/0001-sample/README.md) and edit. Key points:
+Copy [`examples/shanghai-0001/README.md`](examples/shanghai-0001/README.md) and edit. Key points:
 
 ```markdown
 ---
@@ -76,7 +77,7 @@ Four fixed body sections (either language; `## What I do / 我在做什么` is c
 3. **Looking for / 我想找什么**
 4. **Not for me / 我不接什么**
 
-More projects? add a **project card** at `resumes/NNNN-<handle>/projects/<slug>.md`
+More projects? add a **project card** at `resumes/<city>-<NNNN>/projects/<slug>.md`
 (frontmatter per `schema/project.schema.json`):
 
 ```markdown
@@ -119,8 +120,8 @@ Nothing there = default to a GitHub DM to your `handle`.
 ## Check before you submit
 
 ```bash
-python3 scripts/validate.py resumes/NNNN-<handle>/README.md
-python3 scripts/pii_scan.py resumes/NNNN-<handle>/README.md
+python3 scripts/validate.py resumes/<city>-<NNNN>/README.md
+python3 scripts/pii_scan.py resumes/<city>-<NNNN>/README.md
 ```
 
 Both must be OK.

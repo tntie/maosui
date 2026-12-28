@@ -6,6 +6,7 @@ headline: AI 应用工程师 / agent 后端（示例档案，可复制改写）
 status: open
 open_to: [full_time, contract, advisory]
 location: 上海 / 可远程
+cities: [shanghai]
 remote: true
 years: 7
 skills: [agent, llm-app, backend, evals]

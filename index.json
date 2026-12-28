@@ -29,6 +29,10 @@
     "part_time"
    ],
    "location": "上海 / 香港",
+   "cities": [
+    "shanghai",
+    "hongkong"
+   ],
    "remote": true,
    "years": 19,
    "skills": [
@@ -72,8 +76,8 @@
     "whatsapp": "https://wa.me/85267000994",
     "linkedin": "Marvin Chueng"
    },
-   "profile_url": "https://raw.githubusercontent.com/tntie/maosui/main/resumes/0001-marvin/README.md",
-   "profile_path": "resumes/0001-marvin/README.md",
+   "profile_url": "https://raw.githubusercontent.com/tntie/maosui/main/resumes/shanghai-0001/README.md",
+   "profile_path": "resumes/shanghai-0001/README.md",
    "oss_count": 0,
    "project_count": 5
   }
@@ -91,7 +95,7 @@
    "links": {
     "site": "https://web.terranexus.tech/aoshu/"
    },
-   "project_url": "https://raw.githubusercontent.com/tntie/maosui/main/resumes/0001-marvin/projects/aoshu-map.md"
+   "project_url": "https://raw.githubusercontent.com/tntie/maosui/main/resumes/shanghai-0001/projects/aoshu-map.md"
   },
   {
    "handle": "marvin",
@@ -101,7 +105,7 @@
    "role": "author",
    "year": 2025,
    "summary": "把「一个人管全部」的家办工作，拆成一组各守一摊的智能体，用派单-验收-归档串起来",
-   "project_url": "https://raw.githubusercontent.com/tntie/maosui/main/resumes/0001-marvin/projects/jiaoban-xianban.md"
+   "project_url": "https://raw.githubusercontent.com/tntie/maosui/main/resumes/shanghai-0001/projects/jiaoban-xianban.md"
   },
   {
    "handle": "marvin",
@@ -114,7 +118,7 @@
    "links": {
     "docs": "https://ta.terranexus.tech/"
    },
-   "project_url": "https://raw.githubusercontent.com/tntie/maosui/main/resumes/0001-marvin/projects/tnt-agent.md"
+   "project_url": "https://raw.githubusercontent.com/tntie/maosui/main/resumes/shanghai-0001/projects/tnt-agent.md"
   },
   {
    "handle": "marvin",
@@ -124,7 +128,7 @@
    "role": "author",
    "year": 2025,
    "summary": "从开源 ERP 的空库，推到五家主体同库出账、按公司隔离权限",
-   "project_url": "https://raw.githubusercontent.com/tntie/maosui/main/resumes/0001-marvin/projects/tnt-erp.md"
+   "project_url": "https://raw.githubusercontent.com/tntie/maosui/main/resumes/shanghai-0001/projects/tnt-erp.md"
   },
   {
    "handle": "marvin",
@@ -134,7 +138,7 @@
    "role": "author",
    "year": 2026,
    "summary": "把 A 股数据、因子研究、回测、监控、研报整理成 AI 能直接调用的能力库",
-   "project_url": "https://raw.githubusercontent.com/tntie/maosui/main/resumes/0001-marvin/projects/tnt-quant.md"
+   "project_url": "https://raw.githubusercontent.com/tntie/maosui/main/resumes/shanghai-0001/projects/tnt-quant.md"
   }
  ],
  "links": [

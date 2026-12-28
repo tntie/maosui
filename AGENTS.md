@@ -7,7 +7,7 @@ This repository is a **talent pool**, not a codebase.
 - Searching for people? use `.agents/skills/talent-scout/SKILL.md`
 - Submitting your own profile? use `.agents/skills/talent-profile/SKILL.md`
 - Machine spec: `schema/resume.schema.json`
-- Validate: `python3 scripts/validate.py resumes/NNNN-<handle>/README.md`
+- Validate: `python3 scripts/validate.py resumes/<city>-<NNNN>/README.md`
 
 Hard rules: no PII, no auto-messaging candidates, no invented facts.
 
@@ -17,4 +17,4 @@ Hard rules: no PII, no auto-messaging candidates, no invented facts.
 - 找人 → `.agents/skills/talent-scout/`
 - 投自己 → `.agents/skills/talent-profile/`
 - 字段规范 → `schema/resume.schema.json`
-- 提交前 → `python3 scripts/validate.py resumes/NNNN-<handle>/README.md`
+- 提交前 → `python3 scripts/validate.py resumes/<city>-<NNNN>/README.md`

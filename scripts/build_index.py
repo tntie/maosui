@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = "https://raw.githubusercontent.com/tntie/maosui/main/"
 PROFILE_FIELDS = [
     "handle", "name", "headline", "tracks", "stage", "education", "status", "open_to",
-    "location", "remote", "years", "skills", "languages", "availability", "verified",
+    "location", "cities", "remote", "years", "skills", "languages", "availability", "verified",
     "updated_at", "expires_at", "links", "contacts",
 ]
 PROJECT_FIELDS = ["slug", "title", "kind", "role", "year", "summary", "links"]
@@ -36,7 +36,7 @@ def _plain(v):
 def _profile_cards():
     """Yield (card_path, folder) for every candidate.
 
-    Layout: resumes/NNNN-<handle>/README.md (+ projects/*.md). Legacy flat files
+    Layout: resumes/<city>-<NNNN>/README.md (+ projects/*.md). Legacy flat files
     (resumes/<handle>.md) are still picked up.
     """
     res = ROOT / "resumes"

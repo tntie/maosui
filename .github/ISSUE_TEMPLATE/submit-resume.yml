@@ -6,12 +6,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Fill this in and a maintainer turns it into `resumes/NNNN-<handle>/README.md`.
+        Fill this in and a maintainer turns it into `resumes/<city>-<NNNN>/README.md`.
 
         **Do NOT include phone numbers, emails, ID numbers, home addresses or former-employer secrets** — they are rejected by CI and you would have to resubmit.
         / **不要写手机号、邮箱、身份证、住址、前雇主内部信息** —— CI 会打回。
 
-        Spec: [`schema/resume.schema.json`](../blob/main/schema/resume.schema.json) · Example: [`examples/0001-sample/README.md`](../blob/main/examples/0001-sample/README.md)
+        Spec: [`schema/resume.schema.json`](../blob/main/schema/resume.schema.json) · Example: [`examples/shanghai-0001/README.md`](../blob/main/examples/shanghai-0001/README.md)
   - type: input
     id: handle
     attributes:

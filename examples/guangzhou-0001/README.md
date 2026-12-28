@@ -9,6 +9,7 @@ education: 某大学 视觉传达 2028 届
 status: open
 open_to: [intern, part_time, collab]
 location: 广州 / 线上
+cities: [guangzhou]
 remote: true
 years: 0
 skills: [ui-design, motion, ai-image, illustration]

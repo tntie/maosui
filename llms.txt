@@ -19,15 +19,16 @@ Mirror (fast from mainland China): https://cdn.jsdelivr.net/gh/tntie/maosui@main
    - `oss[]`: open-source participation — `{handle, repo, role, what, url, proof?}`
    - `projects[]`: project cards — `{handle, slug, title, kind, role, year, summary, links}`
    - `links[]`: every link in one flat list — `{handle, type, url}`
-2. `resumes/NNNN-<handle>/README.md` — one profile in full: YAML frontmatter + 4 sections
+2. `resumes/<city>-<NNNN>/README.md` — one profile in full: YAML frontmatter + 4 sections
    (`## What I do / 我在做什么`, `## Work / 作品（可核）`, `## Looking for / 我想找什么`,
    `## Not for me / 我不接什么`).
-3. `resumes/NNNN-<handle>/projects/<slug>.md` — project card: problem / what I did / evidence / result.
+3. `resumes/<city>-<NNNN>/projects/<slug>.md` — project card: problem / what I did / evidence / result.
 
-Layout: one folder per person — `resumes/NNNN-<handle>/` (4–5 digit number + handle, unique).
+Layout: one folder per person — `resumes/<city>-<NNNN>/` (city = lowercase pinyin of the permanent city,
+number = 4–5 digits counted per city; the card declares `cities: [shanghai, hongkong]`, first = folder prefix).
 The profile card is always `README.md` inside that folder; `projects/*.md` are project cards;
 anything else in the folder is the person's own business (not validated, still PII-scanned).
-New folder? run `python3 scripts/next_id.py` for the next free number.
+New folder? run `python3 scripts/next_id.py <city>` for the next free folder name.
 
 `INDEX.md` (repo root) and `resumes/INDEX.md` are the same generated human-readable table.
 
@@ -44,7 +45,7 @@ Use the skill at `.agents/skills/talent-scout/SKILL.md` (Claude Code, Codex, Cur
 Copilot, OpenCode, Hermes, or any agent that can read this file).
 Fast path without the skill: fetch `index.json`, filter `status in {open, collab-only}` ×
 `open_to` × `tracks` × `stage` × `languages` × `remote` × `years`, then fetch at most 15 full
-profiles. Never invent a profile fact — quote the source line from `resumes/NNNN-<handle>/README.md`.
+profiles. Never invent a profile fact — quote the source line from `resumes/<city>-<NNNN>/README.md`.
 
 ## Before you submit (two open-source tools)
 
@@ -56,8 +57,8 @@ profiles. Never invent a profile fact — quote the source line from `resumes/NN
 
 - Read `.agents/skills/talent-profile/SKILL.md` and follow it.
 - Machine specs: `schema/resume.schema.json`, `schema/project.schema.json`.
-- Validate before submitting: `python3 scripts/validate.py resumes/NNNN-<handle>/README.md`
-- Two channels: (a) PR adding `resumes/NNNN-<handle>/README.md` — a fine-grained token scoped to this single
+- Validate before submitting: `python3 scripts/validate.py resumes/<city>-<NNNN>/README.md`
+- Two channels: (a) PR adding `resumes/<city>-<NNNN>/README.md` — a fine-grained token scoped to this single
   repo (`contents:write`, `pull_requests:write`); (b) the "Submit a resume" issue form — no git.
 - A CI bot runs the same validation + a PII scan; a human merges within 48h.
 
@@ -89,7 +90,7 @@ Any agent that can fetch an HTTPS URL can use this pool:
 **毛遂 MAOSUI** 是一个 AI 人才自荐库：一个 GitHub 仓库就是人才库，不只工程师 ——
 设计、创意、FDE、产品、研究、**学生**都能进。
 
-- 候选人：`resumes/NNNN-<handle>/README.md`（自述 + `oss` 开源参与）+ 项目卡 `resumes/NNNN-<handle>/projects/*.md`；
+- 候选人：`resumes/<city>-<NNNN>/README.md`（自述 + `oss` 开源参与）+ 项目卡 `resumes/<city>-<NNNN>/projects/*.md`；
   `tracks` 选赛道（engineering / design / creative / fde / …），`stage: student` 给学生开，`kind: study` 放校园项目。
 - 一次性索引：读 `index.json`（profiles / oss / projects / links 四段合一），人看 `INDEX.md`。
 - 老板 / 合作者：读 `index.json` 粗筛，或装 `.agents/skills/talent-scout` 让 AI 助手打分出候选。

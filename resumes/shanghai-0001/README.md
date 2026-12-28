@@ -9,6 +9,7 @@ education: 上海交通大學 理學碩士（管理科學與工程）· 中南�
 status: collab-only
 open_to: [advisory, cofounder, collab, part_time]
 location: 上海 / 香港
+cities: [shanghai, hongkong]
 remote: true
 years: 19
 skills: [agent, fde, compliance, finance, product, solution-arch, leadership, prompt-engineering]

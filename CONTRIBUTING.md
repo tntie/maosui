@@ -5,7 +5,7 @@
 | 方式 | 你要准备 | 说明 |
 |:---|:---|:---|
 | **A · 让 AI 助手做**（推荐） | 一个 GitHub 账号 | 对你的 agent 说：**「用 `talent-profile` 把我的档案提交到 maosui」** —— 它会问你三句、扫你的仓库、写好文件、跑校验、开 PR |
-| **B · 提 PR** | 会 git | 加 `resumes/NNNN-<handle>/README.md` → 提 PR（模板见下） |
+| **B · 提 PR** | 会 git | 加 `resumes/<city>-<NNNN>/README.md` → 提 PR（模板见下） |
 | **C · 填表单** | 什么都不用 | [开一条 Submit a resume 的 issue](https://github.com/tntie/maosui/issues/new?template=submit-resume.yml)，维护者代转 PR |
 
 审核：CI 自动跑校验 + PII 扫描；**48 小时内**有人复核合入。
@@ -16,16 +16,17 @@
 
 ```
 resumes/
-  0001-marvin/README.md       ← 你的档案卡（必须有，且一个人只有这一张）
-  0001-marvin/projects/*.md   ← 项目卡（可选，会进索引）
-  0001-marvin/…               ← 其余随你放（作品图、素材、补充说明…）
+  shanghai-0001/README.md       ← 你的档案卡（必须有，且一个人只有这一张）
+  shanghai-0001/projects/*.md   ← 项目卡（可选，会进索引）
+  shanghai-0001/…               ← 其余随你放（作品图、素材、补充说明…）
   INDEX.md                    ← 自动生成的总表（勿手改）
   _template/                  ← 空白模板，抄这个
 ```
 
-- **目录名 = `NNNN-<handle>`**：4–5 位编号 + `-` + 你的 handle（小写 `a-z0-9-`，3–24 字）。
-  档案卡里的 `handle` 字段必须等于目录名里那一串。
-- **取号**：跑一下 `python3 scripts/next_id.py`，它打印下一个空号。
+- **目录名 = `<city>-<NNNN>`**：常驻城市的小写拼音（`shanghai` / `hongkong` / `beijing`…）+ `-` + 4–5 位编号。
+  卡片里写 `cities: [shanghai, hongkong]`（第一项就是目录前缀）；`handle` 仍然要全局唯一。
+  城市写在城市里，编号按城市各自累加 —— 一个城市 9999 个，够用。
+- **取号**：`python3 scripts/next_id.py shanghai` → 打印下一个空目录名（如 `shanghai-0002`）。
   撞号 CI 会报错，维护者会给你挪号（只改目录名，不动你的内容）。
 - **一张卡**：`resumes/<你的目录>/README.md` 就是档案卡。`projects/*.md` 是项目卡，会进索引。
   其它文件你自由组织（不会校验、会过 PII 扫描）。
@@ -35,7 +36,7 @@ resumes/
 
 ## 模板
 
-复制 [`examples/0001-sample/README.md`](examples/0001-sample/README.md)，改自己的。要点：
+复制 [`examples/shanghai-0001/README.md`](examples/shanghai-0001/README.md)，改自己的。要点：
 
 ```markdown
 ---
@@ -77,7 +78,7 @@ expires_at: 2027-03-28     # = updated_at + 90 天
 3. **Looking for / 我想找什么**
 4. **Not for me / 我不接什么**
 
-项目多的话，另加**项目卡** `resumes/NNNN-<handle>/projects/<slug>.md`（有固定头，`schema/project.schema.json`）：
+项目多的话，另加**项目卡** `resumes/<city>-<NNNN>/projects/<slug>.md`（有固定头，`schema/project.schema.json`）：
 
 ```markdown
 ---
@@ -120,8 +121,8 @@ links:
 ## 提交前自查
 
 ```bash
-python3 scripts/validate.py resumes/NNNN-<handle>/README.md
-python3 scripts/pii_scan.py resumes/NNNN-<handle>/README.md
+python3 scripts/validate.py resumes/<city>-<NNNN>/README.md
+python3 scripts/pii_scan.py resumes/<city>-<NNNN>/README.md
 ```
 
 两条都 OK 再提。

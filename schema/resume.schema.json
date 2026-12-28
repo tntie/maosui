@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/tntie/maosui/main/schema/resume.schema.json",
   "title": "MAOSUI resume frontmatter (schema v1)",
-  "description": "YAML frontmatter of resumes/NNNN-<handle>/README.md. See CONTRIBUTING.md / CONTRIBUTING.en.md.",
+  "description": "YAML frontmatter of resumes/<city>-<NNNN>/README.md. See CONTRIBUTING.md / CONTRIBUTING.en.md.",
   "type": "object",
   "required": [
     "schema",
@@ -99,7 +99,7 @@
     "location": {
       "type": "string",
       "maxLength": 60,
-      "description": "City/region only, never a street address"
+      "description": "Display text for location, e.g. '上海 / 香港' (city level only, never a street address)"
     },
     "remote": {
       "type": "boolean"
@@ -264,6 +264,17 @@
           }
         ]
       }
+    },
+    "cities": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{3,20}$"
+      },
+      "description": "Permanent cities, lowercase pinyin slugs (shanghai, hongkong, beijing ...). The folder name is <city>-<NNNN> using the first city."
     }
   }
 }

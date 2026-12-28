@@ -7,6 +7,7 @@ stage: mid                  # student | graduate | early | mid | senior
 status: open                # open | collab-only | closed
 open_to: [full_time]        # full_time | part_time | contract | advisory | cofounder | intern | collab
 location: 上海 / 可远程      # 只写城市 / 区域
+cities: [shanghai]          # 常驻城市（小写拼音），目录名 = cities[0]-编号
 remote: true
 years: 3
 skills: [agent, llm-app, backend]   # 3–10 个，见 schema/skills.txt

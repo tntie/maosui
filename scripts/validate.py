@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Validate MAOSUI files: profiles (resumes/NNNN-<handle>/README.md) and project
-cards (resumes/NNNN-<handle>/projects/<slug>.md).
+"""Validate MAOSUI files: profiles (resumes/<city>-<NNNN>/README.md) and project
+cards (resumes/<city>-<NNNN>/projects/<slug>.md).
 
 Usage: python3 scripts/validate.py [path ...]      (default: resumes/)
 
@@ -18,7 +18,8 @@ from pii_scan import scan_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 HANDLE_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,23}$")
-DIR_RE = re.compile(r"^(\d{4,5})-([a-z0-9][a-z0-9-]{2,23})$")
+DIR_RE = re.compile(r"^([a-z]{3,20})-(\d{4,5})$")
+CITY_RE = re.compile(r"^[a-z]{3,20}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL_RE = re.compile(r"^https://")
 GH_URL_RE = re.compile(r"^https://github\.com/")
@@ -40,7 +41,7 @@ STAGE = {"student", "graduate", "early", "mid", "senior"}
 OSS_ROLE = {"author", "maintainer", "contributor", "docs", "triage"}
 ALLOWED_KEYS = set(REQUIRED) | {
     "name", "years", "stack", "languages", "availability", "comp", "verified",
-    "tracks", "stage", "education", "oss", "contacts",
+    "tracks", "stage", "education", "oss", "contacts", "cities",
 }
 
 PROJECT_REQUIRED = ["schema", "slug", "title", "kind"]
@@ -159,12 +160,21 @@ def validate(path):
     handle = fm.get("handle")
     dir_match = DIR_RE.match(p.parent.name) if p.name == "README.md" else None
     if p.name == "README.md" and not dir_match:
-        errors.append(f"directory must be named NNNN-<handle> (got {p.parent.name!r})")
-    expected = dir_match.group(2) if dir_match else p.stem
+        errors.append(f"directory must be named <city>-<NNNN> (got {p.parent.name!r})")
     if not isinstance(handle, str) or not HANDLE_RE.match(handle):
         errors.append("handle must match ^[a-z0-9][a-z0-9-]{2,23}$")
-    elif handle != expected:
-        errors.append(f"handle ({handle}) must equal the directory handle ({expected})")
+
+    cities = fm.get("cities")
+    if cities is not None:
+        if not isinstance(cities, list) or not cities or len(cities) > 4 or \
+                not all(isinstance(c, str) and CITY_RE.match(c) for c in cities):
+            errors.append("cities must be a list of lowercase pinyin slugs, e.g. [shanghai, hongkong]")
+        elif dir_match and dir_match.group(1) not in cities:
+            errors.append(f"directory city '{dir_match.group(1)}' must be one of cities: {cities}")
+        elif dir_match and cities[0] != dir_match.group(1):
+            warnings.append("folder uses a non-first city; the convention is cities[0]")
+    elif dir_match:
+        warnings.append("cities missing — add cities: [<pinyin>, ...] so the folder city is explicit")
 
     if fm.get("status") not in STATUS:
         errors.append(f"status must be one of {sorted(STATUS)}")
@@ -303,7 +313,7 @@ def validate_project(path):
 
 
 def collect(args):
-    """Scan directories for candidate folders (NNNN-<handle>/README.md + projects/)."""
+    """Scan directories for candidate folders (<city>-<NNNN>/README.md + projects/)."""
     args = list(args) or ["resumes"]
     profs, projs = [], []
     for a in args:
@@ -335,15 +345,16 @@ def main(argv=None):
         return 0
     bad = 0
     total = 0
-    seen_ids, seen_handles = {}, {}
+    seen_dirs, seen_handles = {}, {}
     for f in profs:
         m = DIR_RE.match(f.parent.name) if f.name == "README.md" else None
         if m:
-            num, h = m.group(1), m.group(2)
-            if num in seen_ids:
-                print(f"ERR  {f}: number {num} already used by {seen_ids[num]}")
+            if f.parent.name in seen_dirs:
+                print(f"ERR  {f}: folder {f.parent.name} duplicated")
                 bad += 1
-            seen_ids[num] = f
+            seen_dirs[f.parent.name] = f
+            fm, _ = load(f)
+            h = fm.get("handle") if isinstance(fm, dict) else None
             if h in seen_handles:
                 print(f"ERR  {f}: handle {h} already used by {seen_handles[h]}")
                 bad += 1
