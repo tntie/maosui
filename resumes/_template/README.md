@@ -12,6 +12,9 @@ years: 3
 skills: [agent, llm-app, backend]   # 3–10 个，见 schema/skills.txt
 links:                      # ≥1 个能核的 https 链接
   github: https://github.com/you
+contacts:                   # 可选：公开的网络联系方式（见 POLICY.md）
+  email: you@example.com
+  wechat: your_wechat_id
 updated_at: 2026-12-28
 expires_at: 2027-03-28      # = updated_at + 90 天
 ---
@@ -23,3 +26,12 @@ expires_at: 2027-03-28      # = updated_at + 90 天
 ## Looking for / 我想找什么
 
 ## Not for me / 我不接什么
+
+## Contacts / 联系方式
+
+（可选：给读者看的竖表，必须与 frontmatter 的 `contacts:` 一致）
+
+| 渠道 | 账号 |
+|:---|:---|
+| 邮箱 | you@example.com |
+| 微信 | your_wechat_id |

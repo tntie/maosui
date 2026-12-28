@@ -56,7 +56,8 @@ contacts:                  # 一个渠道一行；不写 = 默认 GitHub 私信�
   e.g. xiaohongshu: ["@acc1", "@acc2"]
 ```
 
-- 正文里**不要**再写联系方式 —— 一律进 `contacts:`，让 CI 认得出、平台读得到、撤回时一处清干净。
+- 联系方式以 `contacts:` 为准。卡片**正文可以放一张 `## Contacts / 联系方式` 竖表**给人看（必须与 `contacts:` 一致，CI 认不出的邮箱 / WhatsApp 会被拦）；其余地方不要再写。
+  （GitHub 会把 frontmatter 渲染成横表，所以竖表放正文里更好读 —— 同一份内容，两处。）
 - 想让平台**不要**拿你的号去匹配（例如不想被国内平台搜到），就只填 `github` 或 `website`。
 
 ## 5. 发布前的自检（也写在 CONTRIBUTING）

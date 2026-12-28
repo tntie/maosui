@@ -65,6 +65,19 @@ expires_at: 2027-03-28
 - 2008.12 – 2011.05 · 某股份制银行信用卡中心｜产品经理、分析师
 - 2007.04 – 2008.12 · 某保险集团｜运营管理部 业务分析师
 
+## Contacts / 联系方式
+
+| 渠道 | 账号 |
+|:---|:---|
+| 邮箱 | marvin.sjtu@gmail.com |
+| 微信 | smartpisces |
+| 小红书 | FinAI先锋 · AGI相对论 · 出海财商罗盘 |
+| 公众号 | FinAI先锋 · AGI相对论 · 出海财商罗盘 |
+| X | MarvinBeyond |
+| Facebook | min.zhang.967 |
+| WhatsApp | https://wa.me/85267000994 |
+| LinkedIn | Marvin Chueng |
+
 ## Looking for / 我想找什么
 
 - 正在做 AI 应用落地的团队：需要一个能把智能体从 0 到 1 真正跑起来、对上线结果负责的人。
