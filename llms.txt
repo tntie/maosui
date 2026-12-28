@@ -6,6 +6,7 @@
 
 Repo: https://github.com/tntie/maosui
 Raw base: https://raw.githubusercontent.com/tntie/maosui/main/
+Mirror (fast from mainland China): https://cdn.jsdelivr.net/gh/tntie/maosui@main/
 
 ## Read (no auth, three files)
 
