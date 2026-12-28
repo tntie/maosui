@@ -1,0 +1,56 @@
+# 毛遂 · MAOSUI
+
+**不等伯乐。自己站出来。**
+AI 人才自荐库 —— 公开档案，任何人的 AI 助手都能读。
+
+[English](README.en.md) · [怎么提交](CONTRIBUTING.md) · [给 agent 看的](llms.txt)
+
+---
+
+## 这是什么
+
+**一个 GitHub 仓库就是人才库。** 没有网站、没有注册、没有数据库。
+
+| 你是谁 | 你做什么 |
+|:---|:---|
+| **候选人** | 提交一份**可公开**的自我介绍 → `resumes/<handle>.md`（Markdown + 可核的作品链接） |
+| **老板 / 合作者** | 给你的 AI 助手装上 `talent-scout`，说一句「我想找一个会做 agent 的后端」→ 它检索、打分、给出候选名单和依据 |
+| **写代码的人** | 直接读 [`resumes/index.json`](resumes/index.json)，或看 [`llms.txt`](llms.txt) |
+
+不需要：注册、投简历、等 HR、被抽成、被算法排序。
+
+## 三条规矩
+
+1. **只收你愿意公开的信息。** 不收 PDF 简历；手机号 / 邮箱 / 身份证 / 住址 / 前雇主机密 —— CI 会直接打回（[为什么](PRIVACY.md)）。
+2. **不收费、不撮合、不代联系。** 我们只把名单摆出来，你自己谈。
+3. **90 天不确认自动过期**（`stale`），但不删档。确认一下就重新上线。
+
+## 我该怎么用
+
+| 我想… | 走这里 |
+|:---|:---|
+| 把自己放进库 | [CONTRIBUTING.md](CONTRIBUTING.md)（或直接对你的 AI 助手说：用 `talent-profile` 帮我做） |
+| 挑人 | [`.agents/skills/talent-scout/SKILL.md`](.agents/skills/talent-scout/SKILL.md) |
+| 贴个需求 | [开一条需求单](.github/ISSUE_TEMPLATE/hiring-need.yml) → `roles/` |
+| 只要一份「怎么读」 | [`llms.txt`](llms.txt) |
+
+**装 skill**（一份文件，多平台通用）：
+
+```bash
+# Claude Code
+ln -s "$PWD/.claude/skills/talent-scout" ~/.claude/skills/talent-scout
+# Codex / Cursor / Gemini CLI / Copilot / OpenCode / Hermes …（读 .agents/skills）
+cp -r .agents/skills/talent-scout ~/.agents/skills/
+```
+
+不想装也行 —— 把 [`llms.txt`](llms.txt) 的地址丢给你的 agent 即可。
+
+## 名字的来历
+
+**毛遂自荐**：平原君要挑二十个门客去楚国，挑来挑去少一个，毛遂自己站出来说——「算我一个」。
+
+**老板没挑到你，你就自己站出来。**
+
+---
+
+许可：代码 / 技能 [MIT](LICENSE)，内容 [CC BY-NC 4.0](LICENSE-CONTENT.md)

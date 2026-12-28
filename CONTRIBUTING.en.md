@@ -1,0 +1,71 @@
+# How to put yourself in
+
+Three ways, pick the lowest friction:
+
+| Way | What you need | Notes |
+|:---|:---|:---|
+| **A · Let your agent do it** (recommended) | a GitHub account | Tell your agent: *"use `talent-profile` to submit my profile to maosui"* — it asks three questions, scans your repos, writes the files, validates, opens a PR |
+| **B · Open a PR** | git | add `resumes/<handle>.md` → PR (template below) |
+| **C · Fill a form** | nothing | [open a Submit a resume issue](https://github.com/tntie/maosui/issues/new?template=submit-resume.yml); a maintainer turns it into a PR |
+
+Review: CI runs the schema check + a PII scan; a human merges within **48 hours**.
+
+---
+
+## Template
+
+Copy [`examples/sample.md`](examples/sample.md) and edit. Key points:
+
+```markdown
+---
+schema: 1
+handle: your-handle        # lowercase a-z 0-9 -, 3–24 chars; must equal the file name
+headline: one line, <= 80 chars
+status: open               # open | collab-only | closed
+open_to: [full_time, contract]   # full_time | contract | advisory | cofounder | intern | collab
+location: Shanghai / remote       # city or region only
+remote: true
+years: 7
+skills: [agent, llm-app, backend, evals]   # 3–10, see schema/skills.txt
+links:                     # at least one https link you can stand behind
+  github: https://github.com/you
+contact: github-dm         # github-dm | issue | form:https://...
+updated_at: 2026-12-28
+expires_at: 2027-03-28     # = updated_at + 90 days
+---
+```
+
+Four fixed body sections (either language; `## What I do / 我在做什么` is clearest):
+
+1. **What I do / 我在做什么**
+2. **Work / 作品（可核）** — links and numbers
+3. **Looking for / 我想找什么**
+4. **Not for me / 我不接什么**
+
+More projects? add `resumes/<handle>/projects/<slug>.md`: problem / my part / evidence / result.
+
+## What you must not write (CI rejects it)
+
+- phone, email, WeChat, QQ, ID / passport number, home address, bank card
+- former-employer secrets, unpublished client names, other people's private data
+- PDF resume attachments (host the PDF yourself and put the link in `links`)
+- discriminatory wording ("under 35 only", "male only", …)
+
+Need a contact channel? Use `github-dm` (GitHub DM), `issue`, or `form:https://…`.
+
+## Check before you submit
+
+```bash
+python3 scripts/validate.py resumes/<handle>.md
+python3 scripts/pii_scan.py resumes/<handle>.md
+```
+
+Both must be OK.
+
+## Afterwards
+
+- After **90 days** a profile goes `stale` (still in the repo, just filtered out of the index by default).
+  To stay visible: bump `updated_at` / `expires_at` in a PR.
+- To leave: PR your file's deletion, or [open a revoke issue](https://github.com/tntie/maosui/issues/new?template=revoke.yml) — done within 24h.
+  ⚠️ git history and forks **cannot be guaranteed to be recalled** — hence rule one:
+  **only write what you are happy to make permanently public** (see [PRIVACY.md](PRIVACY.md)).

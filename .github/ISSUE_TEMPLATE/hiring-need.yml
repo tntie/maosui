@@ -1,0 +1,60 @@
+name: Post a hiring / collaboration need
+description: Tell the pool what you are looking for. / 贴一个需求单。
+title: "[need] <one-line role>"
+labels: ["hiring-need"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A need becomes `roles/<slug>.md` so people (and their agents) can find it.
+        Do not post discriminatory requirements (age, gender, marital status, hukou).
+  - type: input
+    id: role
+    attributes:
+      label: Role / 一句话需求
+      placeholder: "AI agent backend engineer, contract, remote"
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [full_time, contract, advisory, cofounder, intern, collab]
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location / remote
+  - type: textarea
+    id: what
+    attributes:
+      label: What the person will actually do / 具体要干什么
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: Must-have / 硬要求
+  - type: textarea
+    id: nice
+    attributes:
+      label: Nice-to-have / 加分项
+  - type: input
+    id: comp
+    attributes:
+      label: Budget / 预算或薪酬范围 (optional, 面议 is fine)
+  - type: input
+    id: about
+    attributes:
+      label: Who you are / 团队介绍
+      description: "A real name or a named team. Anonymous '某大厂' posts are not accepted."
+    validations:
+      required: true
+  - type: dropdown
+    id: contact
+    attributes:
+      label: How should candidates reach you?
+      options: ["github-dm", "issue"]
+    validations:
+      required: true

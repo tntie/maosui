@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read llms.txt first / 先读 llms.txt
+    url: https://raw.githubusercontent.com/tntie/maosui/main/llms.txt
+    about: The machine-readable map of this repo. / 这个仓库的机器可读说明。
+  - name: How to submit / 怎么提交
+    url: https://github.com/tntie/maosui/blob/main/CONTRIBUTING.md
+    about: PR or issue form — both work. / PR 或 Issue 表单都可以。

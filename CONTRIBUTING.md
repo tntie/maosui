@@ -1,0 +1,70 @@
+# 怎么把自己放进来
+
+三条路，挑门槛最低的：
+
+| 方式 | 你要准备 | 说明 |
+|:---|:---|:---|
+| **A · 让 AI 助手做**（推荐） | 一个 GitHub 账号 | 对你的 agent 说：**「用 `talent-profile` 把我的档案提交到 maosui」** —— 它会问你三句、扫你的仓库、写好文件、跑校验、开 PR |
+| **B · 提 PR** | 会 git | 加 `resumes/<handle>.md` → 提 PR（模板见下） |
+| **C · 填表单** | 什么都不用 | [开一条 Submit a resume 的 issue](https://github.com/tntie/maosui/issues/new?template=submit-resume.yml)，维护者代转 PR |
+
+审核：CI 自动跑校验 + PII 扫描；**48 小时内**有人复核合入。
+
+---
+
+## 模板
+
+复制 [`examples/sample.md`](examples/sample.md)，改自己的。要点：
+
+```markdown
+---
+schema: 1
+handle: your-handle        # 小写 a-z 0-9 -，3–24 字；= 文件名
+headline: 一句话定位        # ≤ 80 字
+status: open               # open | collab-only | closed
+open_to: [full_time, contract]   # full_time | contract | advisory | cofounder | intern | collab
+location: 上海 / 可远程      # 只写城市/区域
+remote: true
+years: 7
+skills: [agent, llm-app, backend, evals]   # 3–10 个，见 schema/skills.txt
+links:                     # ≥1 个能核的 https 链接
+  github: https://github.com/you
+contact: github-dm         # github-dm | issue | form:https://...
+updated_at: 2026-12-28
+expires_at: 2027-03-28     # = updated_at + 90 天
+---
+```
+
+正文四个固定小节（中英均可，写成 `## What I do / 我在做什么` 最清楚）：
+
+1. **What I do / 我在做什么**
+2. **Work / 作品（可核）** —— 有链接、有数字
+3. **Looking for / 我想找什么**
+4. **Not for me / 我不接什么**
+
+项目多的话，另加 `resumes/<handle>/projects/<slug>.md`：问题 / 我做了什么 / 可核证据 / 结果。
+
+## 不能写的（CI 会直接打回）
+
+- 手机号、邮箱、微信号、QQ、身份证、护照、住址、银行卡
+- 前雇主机密、未公开客户名、他人隐私
+- PDF 简历附件（要放 PDF 就放你自己的站点，在 `links` 里给链接）
+- 歧视性表述（「限 35 岁以下」「限男性」…）
+
+真需要留联系方式？`contact` 只填 `github-dm`（别人在 GitHub 上私信你），
+或 `issue`，或 `form:https://…`。
+
+## 提交前自查
+
+```bash
+python3 scripts/validate.py resumes/<handle>.md
+python3 scripts/pii_scan.py resumes/<handle>.md
+```
+
+两条都 OK 再提。
+
+## 之后
+
+- **90 天**后自动 `stale`（仍在库里，只是默认不返回）。想继续被看到：改一下 `updated_at` / `expires_at`，提个 PR。
+- 想撤下：提 PR 删自己的文件，或[开一条 revoke issue](https://github.com/tntie/maosui/issues/new?template=revoke.yml)，24 小时内办。
+  ⚠️ git 历史与 fork 里的副本**不能保证收回** —— 所以第一原则是：**只写你愿意永久公开的东西**（见 [PRIVACY.md](PRIVACY.md)）。

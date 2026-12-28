@@ -1,0 +1,36 @@
+name: Report a problem
+description: Report harassment, fake profiles, PII, or resale. / 举报。
+title: "[report] <what>"
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are reviewed within 24h. If someone's safety is at risk, the profile is hidden first and reviewed later.
+  - type: input
+    id: target
+    attributes:
+      label: Which profile / role / link
+      placeholder: "resumes/<handle>.md or a URL"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened
+      options:
+        - "contains personal data (PII)"
+        - "fake or stolen identity / work"
+        - "harassment / spam"
+        - "reselling this pool for money"
+        - "discriminatory hiring text"
+        - "other"
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: Details
+      description: "Do not paste anyone's private data here."
+    validations:
+      required: true

@@ -1,0 +1,105 @@
+name: Submit a resume / 提交档案
+description: Add yourself to the MAOSUI pool — no git needed. / 不会 git 就用这个。
+title: "[resume] <handle>"
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in and a maintainer turns it into `resumes/<handle>.md`.
+
+        **Do NOT include phone numbers, emails, ID numbers, home addresses or former-employer secrets** — they are rejected by CI and you would have to resubmit.
+        / **不要写手机号、邮箱、身份证、住址、前雇主内部信息** —— CI 会打回。
+
+        Spec: [`schema/resume.schema.json`](../blob/main/schema/resume.schema.json) · Example: [`examples/sample.md`](../blob/main/examples/sample.md)
+  - type: input
+    id: handle
+    attributes:
+      label: handle
+      description: "unique id, lowercase a-z 0-9 and - , 3–24 chars (your GitHub login works too)"
+    validations:
+      required: true
+  - type: input
+    id: headline
+    attributes:
+      label: headline
+      description: "one line, <= 80 chars"
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: status
+      options: [open, collab-only, closed]
+    validations:
+      required: true
+  - type: checkboxes
+    id: open_to
+    attributes:
+      label: open_to  （可多选，至少一项）
+      options:
+        - label: full_time 全职
+        - label: contract 外包 / 合同
+        - label: advisory 顾问
+        - label: cofounder 合伙人
+        - label: intern 实习
+        - label: collab 合作
+  - type: input
+    id: location
+    attributes:
+      label: location
+      description: "city / region only — never a street address"
+    validations:
+      required: true
+  - type: dropdown
+    id: remote
+    attributes:
+      label: remote
+      options: ["true", "false"]
+    validations:
+      required: true
+  - type: input
+    id: years
+    attributes:
+      label: years of experience
+  - type: input
+    id: skills
+    attributes:
+      label: skills
+      description: "3–10 items, comma separated, from schema/skills.txt (e.g. agent, llm-app, backend)"
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: links
+      description: "one per line as key: https://..." 
+      placeholder: "github: https://github.com/you\nblog: https://your.site"
+    validations:
+      required: true
+  - type: dropdown
+    id: contact
+    attributes:
+      label: contact
+      options: ["github-dm", "issue"]
+    validations:
+      required: true
+  - type: textarea
+    id: what_i_do
+    attributes:
+      label: What I do / 我在做什么
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: Work / 作品（可核）
+      description: "projects with a link or a number; your own part, not the team's"
+  - type: textarea
+    id: looking_for
+    attributes:
+      label: Looking for / 我想找什么
+  - type: textarea
+    id: not_for_me
+    attributes:
+      label: Not for me / 我不接什么

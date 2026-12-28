@@ -1,0 +1,30 @@
+name: Revoke / hide my profile
+description: Remove or hide your own profile. / 本人申请撤回。
+title: "[revoke] <handle>"
+labels: ["revoke"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We remove the file from the current tree within 24h and note the removal in `GOVERNANCE.md` (handle + date only).
+        **Note:** git history and forks cannot be fully recalled — that is why the pool only accepts
+        public-by-design information in the first place. See `PRIVACY.md`.
+  - type: input
+    id: handle
+    attributes:
+      label: handle
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: What do you want
+      options: ["delete the profile (撤回)", "hide temporarily (stale/closed)", "fix a field"]
+    validations:
+      required: true
+  - type: input
+    id: proof
+    attributes:
+      label: Proof it is you (your GitHub login or the link to your PR)
+    validations:
+      required: true

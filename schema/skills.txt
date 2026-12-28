@@ -1,0 +1,27 @@
+# Suggested skill vocabulary for the `skills:` field.
+# Not a hard gate — validate.py warns when a skill is not listed here.
+# Keep entries lowercase, hyphenated, and concrete (tool/domain, not adjectives).
+agent
+agent-skills
+llm-app
+rag
+evals
+fine-tuning
+mlops
+infra
+backend
+frontend
+data
+product
+design
+growth
+research
+prompt-engineering
+multimodal
+video
+speech
+robotics
+compliance
+finance
+ops
+leadership
