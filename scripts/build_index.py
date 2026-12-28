@@ -24,7 +24,7 @@ RAW = "https://raw.githubusercontent.com/tntie/maosui/main/"
 PROFILE_FIELDS = [
     "handle", "name", "headline", "tracks", "stage", "education", "status", "open_to",
     "location", "remote", "years", "skills", "languages", "availability", "verified",
-    "updated_at", "expires_at", "links",
+    "updated_at", "expires_at", "links", "contacts",
 ]
 PROJECT_FIELDS = ["slug", "title", "kind", "role", "year", "summary", "links"]
 
@@ -79,6 +79,7 @@ def build():
     return {
         "schema": 1,
         "generated_by": "scripts/build_index.py",
+        "generated_at": dt.date.today().isoformat(),
         "counts": {"profiles": len(profiles), "oss": len(oss), "projects": len(projects), "links": len(links)},
         "profiles": profiles,
         "oss": oss,
@@ -106,6 +107,47 @@ def render_markdown(idx):
     return "\n".join(rows)
 
 
+def render_snapshot(idx):
+    """Single-file markdown of every live profile — for upload into a platform knowledge base."""
+    out = [
+        "# MAOSUI snapshot — 毛遂 AI 人才自荐库",
+        "",
+        f"generated_at: {idx['generated_at']} · profiles: {idx['counts']['profiles']} · "
+        f"oss: {idx['counts']['oss']} · projects: {idx['counts']['projects']}",
+        "Source: https://github.com/tntie/maosui · "
+        "llms.txt: https://raw.githubusercontent.com/tntie/maosui/main/llms.txt",
+        "",
+        "> Upload this file into a platform knowledge base to make the pool searchable there.",
+        "> 把这份文件上传到平台的「知识库」，平台里的智能体就能搜到这些人。",
+        "",
+    ]
+    for p in sorted((ROOT / "resumes").glob("*.md")):
+        fm, body = load(p)
+        if not isinstance(fm, dict) or fm.get("status") == "closed":
+            continue
+        out.append(f"## {fm.get('handle')} — {fm.get('headline', '')}")
+        out.append("")
+        meta = []
+        for k in ("tracks", "skills", "open_to", "languages"):
+            if fm.get(k):
+                meta.append(f"{k}: " + ", ".join(str(x) for x in fm[k]))
+        for k in ("stage", "education", "location", "availability", "updated_at"):
+            if fm.get(k):
+                meta.append(f"{k}: {fm[k]}")
+        if meta:
+            out.append(" · ".join(meta))
+            out.append("")
+        out.append(body.strip())
+        for o in fm.get("oss") or []:
+            if isinstance(o, dict):
+                out.append(f"- oss: {o.get('repo')} ({o.get('role')}) — {o.get('what')} — {o.get('url')}")
+        for c in fm.get("contacts") or []:
+            if isinstance(c, dict):
+                out.append(f"- contact {c.get('type')}: {c.get('value')}")
+        out.append("")
+    return "\n".join(out)
+
+
 def main(argv):
     idx = build()
     if "--dry-run" in argv:
@@ -113,7 +155,8 @@ def main(argv):
         return 0
     (ROOT / "index.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (ROOT / "INDEX.md").write_text(render_markdown(idx), encoding="utf-8")
-    print("wrote index.json + INDEX.md:", idx["counts"])
+    (ROOT / "maosui.md").write_text(render_snapshot(idx), encoding="utf-8")
+    print("wrote index.json + INDEX.md + maosui.md:", idx["counts"])
     return 0
 
 

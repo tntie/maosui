@@ -60,7 +60,9 @@ Format: `"…quoted line…" — resumes/<handle>.md`
 
 - **Never invent a fact or a conclusion.** No quote → no point.
 - **Never contact anyone** and never ask the user for a candidate's private contact; the profile's
-  `contact` field is the only channel (`github-dm` / `issue` / `form:<url>`).
+  `contacts:` list is the only channel (public types: email, wechat, xiaohongshu, wechat_mp, weibo,
+  x, facebook, whatsapp, telegram, douyin, bilibili, zhihu, linkedin, github, website, form).
+  If `contacts` is empty → GitHub DM to the `handle`. Quote the type+value exactly.
 - **Never return `status: closed`** profiles. Mention them only as "recently closed" if asked.
 - **Nothing matches → say so.** Offer the 3 closest and how they fall short. No padding.
 - Don't read more than ~15 full profiles; if the user wants depth, narrow the need instead.

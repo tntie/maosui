@@ -3,16 +3,21 @@
 
 Usage: python3 scripts/pii_scan.py [path ...]     (default: resumes/)
 
-Exit code 1 if anything matched. A hit is a hard block: profiles must be
-public-by-design, so phone numbers, emails, ID numbers, addresses etc. never
-belong in this repo (git history is permanent).
+A hit is a hard block — except for values that the candidate declared on purpose in
+the frontmatter `contacts:` list (see POLICY.md):
+
+  * an email  matchess an `email` contact value
+  * a phone    matches a `whatsapp` contact value (wa.me links are public by definition)
+  * 微信/QQ     match a `wechat` / `wechat_mp` contact value
+
+Phone numbers, ID numbers, home addresses and bank cards are never allowed anywhere else.
 """
 import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from frontmatter import targets  # noqa: E402
+from frontmatter import split, targets  # noqa: E402
 
 PATTERNS = [
     ("phone", r"(?<![\d+])(?:\+?86[-\s]?)?1[3-9]\d{9}(?!\d)"),
@@ -26,18 +31,47 @@ PATTERNS = [
 
 COMPILED = [(name, re.compile(rx)) for name, rx in PATTERNS]
 
+# kinds whose hits may be excused by a declared contact of the matching type
+ALLOWABLE = {"email": "email", "phone": "phone", "wechat": "wechat", "qq": "wechat"}
 
-def scan_text(text):
-    """Yield (kind, line_no, matched_text) for every hit."""
+
+def allowlists_from(text):
+    """Build {'email': [...], 'phone': [...], 'wechat': [...]} from the contacts: field."""
+    a = {"email": [], "phone": [], "wechat": []}
+    fm, _ = split(text)
+    if not isinstance(fm, dict):
+        return a
+    for c in fm.get("contacts") or []:
+        if not isinstance(c, dict):
+            continue
+        t, v = str(c.get("type", "")), str(c.get("value", ""))
+        if not v:
+            continue
+        if t == "email":
+            a["email"].append(v)
+        elif t == "whatsapp":
+            a["phone"].append(v)
+        elif t in ("wechat", "wechat_mp"):
+            a["wechat"].append(v)
+    return a
+
+
+def scan_text(text, allow=None):
+    """Yield (kind, line_no, matched_text) for every hit not excused by `allow`."""
+    allow = allow or {"email": [], "phone": [], "wechat": []}
     for i, line in enumerate(text.splitlines(), start=1):
         for name, rx in COMPILED:
             for m in rx.finditer(line):
-                yield name, i, m.group(0)
+                hit = m.group(0)
+                bucket = ALLOWABLE.get(name)
+                if bucket and any(hit in v for v in allow.get(bucket, [])):
+                    continue
+                yield name, i, hit
 
 
 def scan_file(path):
     text = Path(path).read_text(encoding="utf-8", errors="replace")
-    return list(scan_text(text))
+    return list(scan_text(text, allowlists_from(text)))
 
 
 def main(argv=None):
@@ -48,7 +82,8 @@ def main(argv=None):
             hits += 1
             print(f"{f}:{line_no}: {kind}: {matched}")
     if hits:
-        print(f"\nFAIL — {hits} PII hit(s). Remove them: only public-by-design facts are allowed.")
+        print(f"\nFAIL — {hits} PII hit(s). Remove them: only public signals declared in "
+              f"`contacts:` are allowed.")
         return 1
     print(f"OK — PII scan clean ({len(files)} file(s))")
     return 0

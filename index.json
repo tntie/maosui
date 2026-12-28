@@ -1,6 +1,7 @@
 {
  "schema": 1,
  "generated_by": "scripts/build_index.py",
+ "generated_at": "2026-12-28",
  "counts": {
   "profiles": 0,
   "oss": 0,

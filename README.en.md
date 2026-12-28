@@ -3,7 +3,7 @@
 **Don't wait to be picked. Step forward.**
 An AI talent pool that is just a public GitHub repo — profiles anyone can read, and any AI agent can search.
 
-[中文](README.md) · [How to submit](CONTRIBUTING.en.md) · [For agents](llms.txt)
+[中文](README.md) · [How to submit](CONTRIBUTING.en.md) · [Platforms](PORTALS.md) · [Information policy](POLICY.md) · [For agents](llms.txt)
 
 ---
 
@@ -27,7 +27,10 @@ No sign-up. No resume blasts. No HR queue. No take-rate. No ranking algorithm.
 
 ## Three rules
 
-1. **Only what you are happy to make public.** No PDF resumes; phone numbers / emails / ID numbers / home addresses / former-employer secrets are rejected by CI ([why](PRIVACY.md)).
+1. **Only what you are happy to make public.** No PDF resumes; phone numbers / ID numbers / home
+   addresses / former-employer secrets are rejected by CI ([why](PRIVACY.md)).
+   **Public web contacts** (email, WeChat, Xiaohongshu, WeChat Official Account, Weibo, X, Facebook,
+   WhatsApp …) go into `contacts:` — see the [information policy](POLICY.md).
 2. **Free, no matchmaking, no introductions.** We publish the list. You talk to each other.
 3. **Profiles expire after 90 days** unless confirmed (`stale`) — nothing is deleted; confirm and you're back.
 

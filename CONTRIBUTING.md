@@ -39,7 +39,11 @@ oss:                       # 开源参与（可选）：repo / 角色 / 一句�
 links:                     # ≥1 个能核的 https 链接
   github: https://github.com/you
   portfolio: https://…     # 设计 / 创意：作品集
-contact: github-dm         # github-dm | issue | form:https://...
+contacts:                  # 可选，0–6 条：只写公开的网络联系方式（见 POLICY.md）
+  - type: email
+    value: you@example.com
+  - type: xiaohongshu
+    value: "@your_id"
 updated_at: 2026-12-28
 expires_at: 2027-03-28     # = updated_at + 90 天
 ---
@@ -81,13 +85,16 @@ links:
 
 ## 不能写的（CI 会直接打回）
 
-- 手机号、邮箱、微信号、QQ、身份证、护照、住址、银行卡
+- 手机号、身份证、护照、住址、银行卡
+- 邮箱 / 微信 / QQ 等只能写在 `contacts:` 里（其他位置出现会被打回）
 - 前雇主机密、未公开客户名、他人隐私
 - PDF 简历附件（要放 PDF 就放你自己的站点，在 `links` 里给链接）
 - 歧视性表述（「限 35 岁以下」「限男性」…）
 
-真需要留联系方式？`contact` 只填 `github-dm`（别人在 GitHub 上私信你），
-或 `issue`，或 `form:https://…`。
+真需要留联系方式？写进 `contacts:`，**只允许公开的网络联系方式**：邮箱 / 微信 / 小红书 /
+公众号 / 微博 / X / Facebook / WhatsApp / Telegram / 知乎 / B站 / LinkedIn / 个人主页 / 表单 —
+白名单与例子见 [POLICY.md](POLICY.md) §2。什么都不写 = 默认「GitHub 私信我」（你的 `handle`）。
+**手机号永远不要写**（WhatsApp 用 `https://wa.me/…` 链接，且建议只放工作号）。
 
 ## 提交前自查
 

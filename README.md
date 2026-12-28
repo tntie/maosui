@@ -3,7 +3,7 @@
 **不等伯乐。自己站出来。**
 AI 人才自荐库 —— 公开档案，任何人的 AI 助手都能读。
 
-[English](README.en.md) · [怎么提交](CONTRIBUTING.md) · [给 agent 看的](llms.txt)
+[English](README.en.md) · [怎么提交](CONTRIBUTING.md) · [平台接入](PORTALS.md) · [信息制度](POLICY.md) · [给 agent 看的](llms.txt)
 
 ---
 
@@ -26,7 +26,8 @@ AI 人才自荐库 —— 公开档案，任何人的 AI 助手都能读。
 
 ## 三条规矩
 
-1. **只收你愿意公开的信息。** 不收 PDF 简历；手机号 / 邮箱 / 身份证 / 住址 / 前雇主机密 —— CI 会直接打回（[为什么](PRIVACY.md)）。
+1. **只收你愿意公开的信息。** 不收 PDF 简历；手机号 / 身份证 / 住址 / 前雇主机密 —— CI 会直接打回（[为什么](PRIVACY.md)）。
+   **可以公开的网络联系方式**（邮箱、微信、小红书、公众号、微博、X、Facebook、WhatsApp…）写进 `contacts:`，规则见[信息制度](POLICY.md)。
 2. **不收费、不撮合、不代联系。** 我们只把名单摆出来，你自己谈。
 3. **90 天不确认自动过期**（`stale`），但不删档。确认一下就重新上线。
 

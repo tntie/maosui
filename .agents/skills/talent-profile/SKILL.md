@@ -55,8 +55,12 @@ deleted from git history.
 ## Hard rules
 
 - **Never invent** a claim, a project, a number or a link. Every claim gets the user's yes.
-- **Never write** phone, email, WeChat, QQ, ID number, home address, bank card, former-employer
-  secrets. `contact` = `github-dm` unless the user explicitly gives a `form:https://…` URL.
+- **Never write** phone, ID number, home address, bank card, former-employer secrets.
+  Public web contacts go in `contacts:` only (max 6; whitelist in `schema/contacts.txt`):
+  email, wechat, wechat_mp, xiaohongshu, weibo, x, facebook, whatsapp (`https://wa.me/…` link),
+  telegram, douyin, bilibili, zhihu, linkedin, github, website, form. Ask the user before adding
+  any; never add a phone number; empty `contacts` = GitHub DM to the handle.
+  Never put an email/handle in the body text.
 - **Never ask for a classic PAT** (`repo` = everything). Fine-grained, one repo, short expiry.
 - Reality check on `skills`: 3–10 items from `schema/skills.txt`, no adjectives.
 - If the profile exists already: update fields, bump `updated_at` and `expires_at`, keep the rest.

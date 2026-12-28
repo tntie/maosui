@@ -39,7 +39,11 @@ oss:                       # open-source record (optional): repo / role / one li
 links:                     # at least one https link you can stand behind
   github: https://github.com/you
   portfolio: https://…     # design / creative: your portfolio
-contact: github-dm         # github-dm | issue | form:https://...
+contacts:                  # optional, 0–6 entries: public web contacts only (see POLICY.md)
+  - type: email
+    value: you@example.com
+  - type: xiaohongshu
+    value: "@your_id"
 updated_at: 2026-12-28
 expires_at: 2027-03-28     # = updated_at + 90 days
 ---
@@ -80,12 +84,17 @@ Not only code: a design piece is `kind: design`, an animation `kind: creative`, 
 
 ## What you must not write (CI rejects it)
 
-- phone, email, WeChat, QQ, ID / passport number, home address, bank card
+- phone number, ID / passport number, home address, bank card
+- email / WeChat / QQ belong in `contacts:` only (anywhere else → rejected)
 - former-employer secrets, unpublished client names, other people's private data
 - PDF resume attachments (host the PDF yourself and put the link in `links`)
 - discriminatory wording ("under 35 only", "male only", …)
 
-Need a contact channel? Use `github-dm` (GitHub DM), `issue`, or `form:https://…`.
+Need a contact channel? Put it in `contacts:` — **public web contacts only**: email / WeChat /
+Xiaohongshu / WeChat Official Account / Weibo / X / Facebook / WhatsApp / Telegram / Zhihu /
+Bilibili / LinkedIn / website / form. Whitelist and examples: [POLICY.md](POLICY.md) §2.
+Nothing there = default to a GitHub DM to your `handle`.
+**Never a phone number** (WhatsApp goes as a `https://wa.me/…` link, work number only).
 
 ## Check before you submit
 

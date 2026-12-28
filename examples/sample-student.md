@@ -18,7 +18,13 @@ availability: 寒暑假全职，学期内每周 15h
 links:
   portfolio: https://example.com/portfolio
   behance: https://www.behance.net/example
-contact: github-dm
+contacts:
+  - type: email
+    value: student@example.com
+  - type: xiaohongshu
+    value: "@sample_student"
+  - type: wechat_mp
+    value: 示例学生的公众号
 verified: self
 updated_at: 2026-12-28
 expires_at: 2027-03-28

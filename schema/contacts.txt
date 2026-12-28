@@ -1,0 +1,20 @@
+# Allowed `contacts[].type` values (MAOSUI information policy).
+# Only PUBLIC / public-facing handles belong here. A mobile phone number never does.
+# value is free text (handle, address or https URL) — see POLICY.md for per-type examples.
+email            # 邮箱（建议用公开/工作邮箱）
+wechat           # 微信号
+wechat_mp        # 微信公众号
+xiaohongshu      # 小红书号
+weibo            # 微博
+x                # X / Twitter
+facebook         # Facebook
+whatsapp         # https://wa.me/... （等于公开手机号 —— 建议只放工作号）
+telegram         # Telegram @handle
+instagram
+douyin           # 抖音号
+bilibili
+zhihu            # 知乎
+linkedin         # LinkedIn URL
+github           # GitHub 账号 / URL
+website          # 个人主页
+form             # 自己的表单 / 联系页 https://...

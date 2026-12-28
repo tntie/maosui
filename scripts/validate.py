@@ -22,12 +22,13 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL_RE = re.compile(r"^https://")
 GH_URL_RE = re.compile(r"^https://github\.com/")
 CONTACT_RE = re.compile(r"^(?:github-dm|issue|form:https://.+)$")
+EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,39}$")
 
 REQUIRED = [
     "schema", "handle", "headline", "status", "open_to", "location", "remote",
-    "skills", "links", "contact", "updated_at", "expires_at",
+    "skills", "links", "updated_at", "expires_at",
 ]
 STATUS = {"open", "collab-only", "closed"}
 OPEN_TO = {"full_time", "part_time", "contract", "advisory", "cofounder", "intern", "collab"}
@@ -38,7 +39,7 @@ STAGE = {"student", "graduate", "early", "mid", "senior"}
 OSS_ROLE = {"author", "maintainer", "contributor", "docs", "triage"}
 ALLOWED_KEYS = set(REQUIRED) | {
     "name", "years", "stack", "languages", "availability", "comp", "verified",
-    "tracks", "stage", "education", "oss",
+    "tracks", "stage", "education", "oss", "contacts",
 }
 
 PROJECT_REQUIRED = ["schema", "slug", "title", "kind"]
@@ -59,6 +60,35 @@ _v = ROOT / "schema" / "skills.txt"
 if _v.exists():
     VOCAB = [l.strip() for l in _v.read_text(encoding="utf-8").splitlines()
              if l.strip() and not l.startswith("#")]
+
+CONTACT_TYPES = []
+_c = ROOT / "schema" / "contacts.txt"
+if _c.exists():
+    CONTACT_TYPES = [l.split("#")[0].strip() for l in _c.read_text(encoding="utf-8").splitlines()]
+    CONTACT_TYPES = [c for c in CONTACT_TYPES if c]
+
+
+def _validate_contacts(contacts, errors):
+    if not isinstance(contacts, list) or len(contacts) > 6:
+        errors.append("contacts must be a list of <= 6 entries")
+        return
+    for i, c in enumerate(contacts):
+        tag = f"contacts[{i}]"
+        if not isinstance(c, dict) or set(c) != {"type", "value"}:
+            errors.append(f"{tag} must be a mapping with exactly type + value")
+            continue
+        t, v = c.get("type"), c.get("value")
+        if CONTACT_TYPES and t not in CONTACT_TYPES:
+            errors.append(f"{tag}.type must be one of {CONTACT_TYPES}")
+        if not isinstance(v, str) or not (1 <= len(v) <= 200):
+            errors.append(f"{tag}.value must be a string (1-200 chars)")
+            continue
+        if t == "email" and not EMAIL_RE.match(v):
+            errors.append(f"{tag}.value does not look like an email")
+        if t == "whatsapp" and not re.match(r"^https://(wa\.me|api\.whatsapp\.com|wa\.link)/", v):
+            errors.append(f"{tag}.value must be a https://wa.me/... link")
+        if t == "form" and not URL_RE.match(v):
+            errors.append(f"{tag}.value must be an https:// URL")
 
 
 def _date(v):
@@ -177,9 +207,10 @@ def validate(path):
             if not isinstance(v, str) or not URL_RE.match(v):
                 errors.append(f"links.{k} must be an https:// URL")
 
-    contact = fm.get("contact")
-    if not isinstance(contact, str) or not CONTACT_RE.match(contact):
-        errors.append("contact must be github-dm | issue | form:https://...")
+    if "contact" in fm:
+        errors.append("`contact:` was replaced by `contacts:` — a list of {type, value} (see POLICY.md)")
+    if "contacts" in fm:
+        _validate_contacts(fm["contacts"], errors)
 
     if "verified" in fm and fm["verified"] not in VERIFIED:
         errors.append(f"verified must be one of {sorted(VERIFIED)}")
