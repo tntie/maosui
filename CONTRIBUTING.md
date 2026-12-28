@@ -44,6 +44,7 @@ resumes/
 ---
 schema: 1
 handle: your-handle        # 小写 a-z 0-9 -，3–24 字；= 目录名里数字后面的那一串
+name: 你的昵称             # 建议用昵称，不用真名（可省略）
 headline: 一句话定位        # ≤ 80 字
 tracks: [design, creative] # engineering | design | creative | fde | research | product | data | ops | growth | finance
 stage: mid                 # student | graduate | early | mid | senior

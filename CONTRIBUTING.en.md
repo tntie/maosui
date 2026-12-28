@@ -44,6 +44,7 @@ Copy [`examples/shanghai-0001/README.md`](examples/shanghai-0001/README.md) and 
 ---
 schema: 1
 handle: your-handle        # lowercase a-z 0-9 -, 3–24 chars; must equal the file name
+name: your-nickname        # nickname recommended, no legal name needed (optional)
 headline: one line, <= 80 chars
 tracks: [design, creative]  # engineering | design | creative | fde | research | product | data | ops | growth | finance
 stage: mid                 # student | graduate | early | mid | senior

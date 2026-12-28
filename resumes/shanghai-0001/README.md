@@ -1,7 +1,7 @@
 ---
 schema: 1
 handle: marvin
-name: 张敏（Marvin Cheung）
+name: 鱼爷
 headline: 把 AI 智能體落到真實業務裡 · 跨境金融與合規出身 · 12+ 年金融科技
 tracks: [fde, product, finance, engineering]
 stage: senior

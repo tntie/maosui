@@ -1,6 +1,7 @@
 ---
 schema: 1
 handle: your-handle         # = 目录名里数字后面的那一串（小写 a-z 0-9 -）
+name: 你的昵称              # 建议用昵称，不用真名（可省略）
 headline: 一句话定位（≤ 80 字）
 tracks: [engineering]       # engineering | design | creative | fde | research | product | data | ops | growth | finance | other
 stage: mid                  # student | graduate | early | mid | senior

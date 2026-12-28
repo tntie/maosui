@@ -28,7 +28,7 @@ No sign-up. No resume blasts. No HR queue. No take-rate. No ranking algorithm.
 ## Three rules
 
 1. **Only what you are happy to make public.** No PDF resumes; phone numbers / ID numbers / home
-   addresses / former-employer secrets are rejected by CI ([why](PRIVACY.md)).
+   addresses / former-employer secrets are rejected by CI ([why](PRIVACY.md)). **Use a nickname, not your legal name.**
    **Public web contacts** (email, WeChat, Xiaohongshu, WeChat Official Account, Weibo, X, Facebook,
    WhatsApp …) go into `contacts:` — see the [information policy](POLICY.md).
 2. **Free, no matchmaking, no introductions.** We publish the list. You talk to each other.

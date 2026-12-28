@@ -65,6 +65,8 @@ profiles. Never invent a profile fact — quote the source line from `resumes/<c
 
 ## Hard rules (do not violate)
 
+- Use a **nickname** for `name` (never required, no legal name needed).
+
 - Never a phone number, ID number, home address, bank card or former-employer secret.
 - Public web contacts ONLY, and only inside `contacts:` (max 12): email, wechat, wechat_mp,
   xiaohongshu, weibo, x, facebook, whatsapp (wa.me link), telegram, instagram, douyin, bilibili,
