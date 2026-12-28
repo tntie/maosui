@@ -52,7 +52,7 @@
    "links": {
     "github": "https://github.com/tntie",
     "aoshu": "https://web.terranexus.tech/aoshu/",
-    "docs": "https://deeptutor.info"
+    "docs": "https://ta.terranexus.tech/"
    },
    "contacts": [
     {
@@ -143,7 +143,7 @@
    "year": 2026,
    "summary": "终身个性化辅导——诊断卡点、讲思路、出变式题、留学习档案",
    "links": {
-    "docs": "https://deeptutor.info"
+    "docs": "https://ta.terranexus.tech/"
    },
    "project_url": "https://raw.githubusercontent.com/tntie/maosui/main/resumes/marvin/projects/tnt-agent.md"
   },
@@ -177,7 +177,7 @@
   {
    "handle": "marvin",
    "type": "project:docs",
-   "url": "https://deeptutor.info"
+   "url": "https://ta.terranexus.tech/"
   },
   {
    "handle": "marvin",
@@ -192,7 +192,7 @@
   {
    "handle": "marvin",
    "type": "docs",
-   "url": "https://deeptutor.info"
+   "url": "https://ta.terranexus.tech/"
   }
  ]
 }

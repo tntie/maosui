@@ -17,7 +17,7 @@ availability: 面谈
 links:
   github: https://github.com/tntie
   aoshu: https://web.terranexus.tech/aoshu/
-  docs: https://deeptutor.info
+  docs: https://ta.terranexus.tech/
 contacts:
   - type: email
     value: marvin.sjtu@gmail.com

@@ -7,7 +7,7 @@ role: author
 year: 2026
 summary: 终身个性化辅导——诊断卡点、讲思路、出变式题、留学习档案
 links:
-  docs: https://deeptutor.info
+  docs: https://ta.terranexus.tech/
 ---
 
 ## Problem / 问题
@@ -21,7 +21,7 @@ links:
 
 ## Evidence / 可核证据
 
-产品文档站：https://deeptutor.info
+产品文档站：https://ta.terranexus.tech/
 
 ## Result / 结果
 
