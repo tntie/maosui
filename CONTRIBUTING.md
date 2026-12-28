@@ -39,7 +39,7 @@ oss:                       # 开源参与（可选）：repo / 角色 / 一句�
 links:                     # ≥1 个能核的 https 链接
   github: https://github.com/you
   portfolio: https://…     # 设计 / 创意：作品集
-contacts:                  # 可选，0–6 条：只写公开的网络联系方式（见 POLICY.md）
+contacts:                  # 可选，0–12 条：只写公开的网络联系方式（见 POLICY.md）
   - type: email
     value: you@example.com
   - type: xiaohongshu

@@ -39,7 +39,7 @@ oss:                       # open-source record (optional): repo / role / one li
 links:                     # at least one https link you can stand behind
   github: https://github.com/you
   portfolio: https://…     # design / creative: your portfolio
-contacts:                  # optional, 0–6 entries: public web contacts only (see POLICY.md)
+contacts:                  # optional, 0–12 entries: public web contacts only (see POLICY.md)
   - type: email
     value: you@example.com
   - type: xiaohongshu

@@ -34,6 +34,16 @@ No sign-up. No resume blasts. No HR queue. No take-rate. No ranking algorithm.
 2. **Free, no matchmaking, no introductions.** We publish the list. You talk to each other.
 3. **Profiles expire after 90 days** unless confirmed (`stale`) — nothing is deleted; confirm and you're back.
 
+## Two things to do first (two open-source tools)
+
+| Tool | What it does | When |
+|:---|:---|:---|
+| [`interviewstreet/hiring-agent`](https://github.com/interviewstreet/hiring-agent) | AI resume review: scores your CV against a job, tells you what's missing | **Before you submit**: fix your profile with its feedback first |
+| [`career-ops`](https://github.com/career-ops-hq/career-ops/blob/main/README.cn.md) | Global job search and matching: understand what a role really asks for, then match your online resume to jobs | **To pick a direction**: see who the market wants, then write this page |
+
+Both are MIT open-source projects by their own authors — we just recommend them, we are not
+affiliated.
+
 ## How to use it
 
 | I want to… | Go here |

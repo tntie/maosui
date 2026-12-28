@@ -56,7 +56,7 @@ deleted from git history.
 
 - **Never invent** a claim, a project, a number or a link. Every claim gets the user's yes.
 - **Never write** phone, ID number, home address, bank card, former-employer secrets.
-  Public web contacts go in `contacts:` only (max 6; whitelist in `schema/contacts.txt`):
+  Public web contacts go in `contacts:` only (max 12; whitelist in `schema/contacts.txt`):
   email, wechat, wechat_mp, xiaohongshu, weibo, x, facebook, whatsapp (`https://wa.me/…` link),
   telegram, douyin, bilibili, zhihu, linkedin, github, website, form. Ask the user before adding
   any; never add a phone number; empty `contacts` = GitHub DM to the handle.

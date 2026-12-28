@@ -41,6 +41,12 @@ Fast path without the skill: fetch `index.json`, filter `status in {open, collab
 `open_to` × `tracks` × `stage` × `languages` × `remote` × `years`, then fetch at most 15 full
 profiles. Never invent a profile fact — quote the source line from `resumes/<handle>.md`.
 
+## Before you submit (two open-source tools)
+
+- Resume review: `https://github.com/interviewstreet/hiring-agent` — score your CV against a job.
+- Global job search / role research: `https://github.com/career-ops-hq/career-ops/blob/main/README.cn.md`
+  — see what a role really asks for, then match your online resume to jobs.
+
 ## Submit (for the candidate's own agent)
 
 - Read `.agents/skills/talent-profile/SKILL.md` and follow it.
@@ -53,7 +59,7 @@ profiles. Never invent a profile fact — quote the source line from `resumes/<h
 ## Hard rules (do not violate)
 
 - Never a phone number, ID number, home address, bank card or former-employer secret.
-- Public web contacts ONLY, and only inside `contacts:` (max 6): email, wechat, wechat_mp,
+- Public web contacts ONLY, and only inside `contacts:` (max 12): email, wechat, wechat_mp,
   xiaohongshu, weibo, x, facebook, whatsapp (wa.me link), telegram, instagram, douyin, bilibili,
   zhihu, linkedin, github, website, form. No `contacts` = GitHub DM to the handle.
   Whitelist `schema/contacts.txt`, rules `POLICY.md`.
@@ -82,6 +88,6 @@ Any agent that can fetch an HTTPS URL can use this pool:
   `tracks` 选赛道（engineering / design / creative / fde / …），`stage: student` 给学生开，`kind: study` 放校园项目。
 - 一次性索引：读 `index.json`（profiles / oss / projects / links 四段合一），人看 `INDEX.md`。
 - 老板 / 合作者：读 `index.json` 粗筛，或装 `.agents/skills/talent-scout` 让 AI 助手打分出候选。
-- 规矩：只收愿意公开的信息；**手机号 / 身份证 / 住址 CI 直接拦**；网络联系方式（邮箱 / 微信 / 小红书 / 公众号 / 微博 / X / Facebook / WhatsApp …）只写在 `contacts:`（≤6 条，白名单 `schema/contacts.txt`，制度 `POLICY.md`）；不收费、不撮合、不代联系；90 天不确认自动过期但不删档。
+- 规矩：只收愿意公开的信息；**手机号 / 身份证 / 住址 CI 直接拦**；网络联系方式（邮箱 / 微信 / 小红书 / 公众号 / 微博 / X / Facebook / WhatsApp …）只写在 `contacts:`（≤12 条，白名单 `schema/contacts.txt`，制度 `POLICY.md`）；不收费、不撮合、不代联系；90 天不确认自动过期但不删档。
 - 平台接入：任何能读 HTTPS 的 agent 都能用 —— 给它 `llms.txt` 或 `index.json`；平台知识库直接上传快照 `maosui.md`；逐平台做法见 `PORTALS.md`。
 - 字段规范 `schema/resume.schema.json` + `schema/project.schema.json`；提交前先跑 `python3 scripts/validate.py`。

@@ -11,7 +11,7 @@
 1. **公开原则** —— 本仓库是 public，且 git 历史不可撤销。写下的每一条，都当它会被永久检索到。
 2. **网络身份优先** —— 留**公开的网络账号**（邮箱、微信、小红书、公众号、微博、X、Facebook、WhatsApp…），
    不留**私人的强身份信息**（手机号、身份证、住址、银行卡）。
-3. **能少不多** —— 不填也能用（默认渠道是 GitHub 私信你的 `handle` 那个账号）。`contacts` 最多 6 条。
+3. **能少不多** —— 不填也能用（默认渠道是 GitHub 私信你的 `handle` 那个账号）。`contacts` 最多 12 条。
 
 ## 2. 可以写的联系方式（白名单，`schema/contacts.txt`）
 
@@ -48,7 +48,7 @@
 ## 4. 怎么写（`contacts:` 字段）
 
 ```yaml
-contacts:                  # 0–6 条；不写 = 默认 GitHub 私信（github-dm）
+contacts:                  # 0–12 条；不写 = 默认 GitHub 私信（github-dm）
   - type: email
     value: you@example.com
   - type: xiaohongshu
@@ -91,7 +91,7 @@ contacts:                  # 0–6 条；不写 = 默认 GitHub 私信（github-
 
 ## English summary
 
-Only **public, public-by-design** contact handles go into `contacts[]` (max 6): `email`,
+Only **public, public-by-design** contact handles go into `contacts[]` (max 12): `email`,
 `wechat`, `wechat_mp`, `xiaohongshu`, `weibo`, `x`, `facebook`, `whatsapp` (wa.me link — it is a
 public phone number, use a work one), `telegram`, `instagram`, `douyin`, `bilibili`, `zhihu`,
 `linkedin`, `github`, `website`, `form`. **Never** a phone number, ID/passport number, street

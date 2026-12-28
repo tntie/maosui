@@ -39,7 +39,7 @@
     "tracks": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 3,
+      "maxItems": 4,
       "uniqueItems": true,
       "items": {
         "enum": [
@@ -222,7 +222,7 @@
     },
     "contacts": {
       "type": "array",
-      "maxItems": 6,
+      "maxItems": 12,
       "description": "PUBLIC contact channels only (email / wechat / xiaohongshu / wechat_mp / weibo / x / facebook / whatsapp / ...). Never a phone number. See POLICY.md.",
       "items": {
         "type": "object",

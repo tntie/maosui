@@ -69,8 +69,8 @@ if _c.exists():
 
 
 def _validate_contacts(contacts, errors):
-    if not isinstance(contacts, list) or len(contacts) > 6:
-        errors.append("contacts must be a list of <= 6 entries")
+    if not isinstance(contacts, list) or len(contacts) > 12:
+        errors.append("contacts must be a list of <= 12 entries")
         return
     for i, c in enumerate(contacts):
         tag = f"contacts[{i}]"
@@ -176,8 +176,8 @@ def validate(path):
 
     if "tracks" in fm:
         t = fm["tracks"]
-        if not isinstance(t, list) or not (1 <= len(t) <= 3) or set(t) - TRACKS:
-            errors.append(f"tracks must be a list of 1-3 of {sorted(TRACKS)}")
+        if not isinstance(t, list) or not (1 <= len(t) <= 4) or set(t) - TRACKS:
+            errors.append(f"tracks must be a list of 1-4 of {sorted(TRACKS)}")
 
     if "stage" in fm and fm["stage"] not in STAGE:
         errors.append(f"stage must be one of {sorted(STAGE)}")

@@ -114,7 +114,7 @@ body:
   - type: textarea
     id: contacts
     attributes:
-      label: contacts — 公开的网络联系方式（可选，最多 6 条）
+      label: contacts — 公开的网络联系方式（可选，最多 12 条）
       description: "每行一条：type | value。type 只能是 email / wechat / wechat_mp / xiaohongshu / weibo / x / facebook / whatsapp / telegram / instagram / douyin / bilibili / zhihu / linkedin / github / website / form。**不要写手机号**。不填 = GitHub 私信。"
       placeholder: "email | you@example.com\nxiaohongshu | @your_id"
   - type: textarea
